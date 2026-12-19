@@ -61,20 +61,25 @@ def rc_beam_flexure_rect(
         raise ValueError("m_d_knm, b_m e d_m devem ser > 0.")
     if not (20.0 <= fck <= 50.0):
         raise ValueError("Rotina restrita a concreto Grupo I (20 <= f_ck <= 50 MPa — NBR 6118:2023).")
-    if fyk <= 0.0 or gc <= 0.0 or gs <= 0.0:
-        raise ValueError("f_yk_mpa, gamma_c e gamma_s devem ser > 0.")
+    if fyk <= 0.0 or gc < 1.0 or gs < 1.0:
+        raise ValueError("f_yk_mpa > 0 e coeficientes parciais gamma_c >= 1.0, gamma_s >= 1.0 são obrigatórios.")
 
-    fcd_kpa = (fck / gc) * 1000.0
-    fyd_kpa = (fyk / gs) * 1000.0
-    k_md = md / (b * d * d * fcd_kpa)
-    disc = 1.0 - 2.0 * k_md / 0.85
+    fcd_kpa = _fin((fck / gc) * 1000.0, "fcd_kpa")
+    fyd_kpa = _fin((fyk / gs) * 1000.0, "fyd_kpa")
+    denom = _fin(b * d * d * fcd_kpa, "b*d^2*fcd")
+    if denom <= 0.0:
+        raise ValueError("Underflow numérico no denominador b * d^2 * fcd; geometria fora do domínio.")
+    k_md = _fin(md / denom, "K_md")
+    disc = _fin(1.0 - 2.0 * k_md / 0.85, "disc")
     if disc < 0.0:
         raise ValueError(f"Seção subdimensionada à flexão simples (K_md={k_md:.4f}); requer armadura dupla ou maior altura.")
 
-    x_over_d = (1.0 - math.sqrt(disc)) / 0.8
-    x_m = x_over_d * d
-    z_m = d * (1.0 - 0.4 * x_over_d)
-    as_cm2 = (md / (fyd_kpa * z_m)) * 1e4
+    x_over_d = _fin((1.0 - math.sqrt(disc)) / 0.8, "x_over_d")
+    x_m = _fin(x_over_d * d, "x_m")
+    z_m = _fin(d * (1.0 - 0.4 * x_over_d), "z_m")
+    if z_m <= 0.0:
+        raise ValueError("Braço de alavanca z_m inválido (<= 0).")
+    as_cm2 = _fin((md / (fyd_kpa * z_m)) * 1e4, "A_s_cm2")
 
     return {
         "method": "Flexão Simples Viga Retangular (ABNT NBR 6118:2023, Grupo I)",

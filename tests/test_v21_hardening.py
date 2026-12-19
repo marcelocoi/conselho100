@@ -79,6 +79,36 @@ class TestThirdAuditDefects(unittest.TestCase):
         self.assertTrue(neg["is_critical"])
 
 
+class TestFourthAuditAdversarialDefects(unittest.TestCase):
+    """Exact reproduction of the 3 adversarial numerical defects from the 4th audit."""
+
+    def test_adv01_retaining_wall_overflow_no_nan(self) -> None:
+        with self.assertRaises(ValueError):
+            geotech.retaining_wall_stability(1e308, 2.0, 1e308, 2.0, 3.0, 0.5, 200.0)
+
+    def test_adv02_beam_flexure_underflow_no_zero_division(self) -> None:
+        with self.assertRaises(ValueError):
+            structural.rc_beam_flexure_rect(120.0, 1e-200, 1e-200, 30.0)
+
+    def test_adv03_beam_flexure_tiny_gamma_c_no_false_ductility(self) -> None:
+        with self.assertRaises(ValueError):
+            structural.rc_beam_flexure_rect(120.0, 0.20, 0.45, 30.0, 500.0, 1e-310, 1.15)
+
+    def test_adv04_router_six_fourth_audit_queries(self) -> None:
+        queries = [
+            "Projeto residencial unifamiliar",
+            "Dimensionar sapata isolada",
+            "Inspeção de impermeabilização de cobertura",
+            "Plano de prevenção de incêndio hospitalar",
+            "Auditoria de soldagem industrial",
+            "Medição de obra e glosa",
+        ]
+        for q in queries:
+            with self.subTest(query=q):
+                r = router.route_request(q)
+                self.assertFalse(r["ambiguous_fallback"], f"Fallback on: {q}")
+
+
 class TestIndependentAnalyticalVerification(unittest.TestCase):
     """Independent analytical / physical-property checks (NOT reusing the same function)."""
 
@@ -89,12 +119,17 @@ class TestIndependentAnalyticalVerification(unittest.TestCase):
             self.assertAlmostEqual(res["Ka"] * res["Kp"], 1.0, places=3)
 
     def test_beam_flexure_equilibrium_check(self) -> None:
-        """Independent equilibrium check: T_s = A_s * f_yd == M_d / z."""
+        """Independent equilibrium check: T_s = A_s * f_yd == M_d / z, plus ductility boundary."""
         md = 120.0
         res = structural.rc_beam_flexure_rect(md, 0.20, 0.45, 30.0)
+        self.assertGreater(res["x_over_d"], 0.0)
         fyd_kpa = (500.0 / 1.15) * 1000.0
         ts_kn = (res["A_s_cm2_raw"] * 1e-4) * fyd_kpa
         self.assertTrue(math.isclose(ts_kn * res["z_m"], md, rel_tol=1e-3))
+        # High moment -> x/d > 0.45 must fail ductility check
+        high_m = structural.rc_beam_flexure_rect(260.0, 0.20, 0.45, 30.0)
+        self.assertGreater(high_m["x_over_d"], 0.45)
+        self.assertFalse(high_m["ductility_ok_le_045"])
 
 
 if __name__ == "__main__":

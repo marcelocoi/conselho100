@@ -62,15 +62,15 @@ def retaining_wall_stability(
     if fs_s_min <= 1.0 or fs_o_min <= 1.0:
         raise ValueError("Fatores de segurança mínimos (fs_slide_min, fs_overturn_min) devem ser > 1.0.")
 
-    fs_slide = (w * m) / pah
-    m_res = w * xw
-    m_act = pah * ypa
-    fs_overturn = m_res / m_act
-    x_r = (m_res - m_act) / w
-    ecc = abs(b / 2.0 - x_r)
+    fs_slide = _fin((w * m) / pah, "FS_sliding")
+    m_res = _fin(w * xw, "M_res")
+    m_act = _fin(pah * ypa, "M_act")
+    fs_overturn = _fin(m_res / m_act, "FS_overturning")
+    x_r = _fin((m_res - m_act) / w, "x_r")
+    ecc = _fin(abs(b / 2.0 - x_r), "eccentricity_m")
     middle_third_ok = ecc <= (b / 6.0)
-    sigma_max = (w / b) * (1.0 + 6.0 * ecc / b)
-    sigma_min = (w / b) * (1.0 - 6.0 * ecc / b)
+    sigma_max = _fin((w / b) * (1.0 + 6.0 * ecc / b), "sigma_max_kPa")
+    sigma_min = _fin((w / b) * (1.0 - 6.0 * ecc / b), "sigma_min_kPa")
 
     return {
         "method": "Estabilidade Externa de Muro de Arrimo (ABNT NBR 11682 / NBR 6122)",

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "2.1.0-rc.1"
+EXPECTED_VERSION = "2.1.0-rc.2"
 
 SECRET_PATTERNS = [
     (re.compile(r"gho_[A-Za-z0-9]{20,}"), "GitHub OAuth token"),
