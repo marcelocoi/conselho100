@@ -1,10 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "conselho100",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Auditoria multidisciplinar de projetos, obras, processos e sistemas de engenharia com 100 perspectivas simuladas, cinco níveis de análise e embasamento em normas brasileiras (ABNT NBR, DNIT, NRs). Compatível com Claude, GPT, Codex e Antigravity.",
   "author": {
-    "name": "Marcelo COI — Conselho Técnico de Engenharia"
+    "name": "COI Engenharia (coiengenharia.com.br)",
+    "url": "https://coiengenharia.com.br"
   },
   "repository": "https://github.com/marcelocoi/conselho100",
   "license": "MIT",

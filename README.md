@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-1.2.1-0ea5e9?style=for-the-badge" alt="Versão 1.2.1" />
+  <img src="https://img.shields.io/badge/vers%C3%A3o-1.2.2-0ea5e9?style=for-the-badge" alt="Versão 1.2.2" />
   <img src="https://img.shields.io/badge/Claude-Code%20%26%20Projects-d97706?style=for-the-badge" alt="Claude Code & Projects" />
   <img src="https://img.shields.io/badge/GPT-ChatGPT%20%26%20Codex-10b981?style=for-the-badge" alt="ChatGPT & Codex" />
   <img src="https://img.shields.io/badge/Normas-ABNT%20%7C%20DNIT%20%7C%20NRs-1e293b?style=for-the-badge" alt="Normas ABNT DNIT NRs" />
@@ -178,6 +178,6 @@ conselho100/
 - [Estratégia de Testes](docs/TESTING.md) • [Limitações](docs/LIMITATIONS.md) • [Segurança](SECURITY.md) • [Relatório de Auditoria Final](docs/AUDIT_REPORT.md)
 - [Proveniência e Migração](provenance/MIGRATION.md) • [Changelog](CHANGELOG.md)
 
-## Licença
+## Licença e Autoria
 
-Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE) para mais detalhes.
+Criado por **[COI Engenharia](https://coiengenharia.com.br)** (`coiengenharia.com.br`). Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE) para mais detalhes.
