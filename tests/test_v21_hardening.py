@@ -131,6 +131,20 @@ class TestIndependentAnalyticalVerification(unittest.TestCase):
         self.assertGreater(high_m["x_over_d"], 0.45)
         self.assertFalse(high_m["ductility_ok_le_045"])
 
+    def test_automated_ref_memories_numerical_consistency(self) -> None:
+        """Automated check that REF-01 and REF-07 markdown numbers match calc_engine outputs."""
+        ref01 = (ROOT / "examples" / "reference" / "REF-01.md").read_text(encoding="utf-8")
+        r1_d42 = structural.rc_beam_flexure_rect(120.0, 0.20, 0.42, 30.0)
+        r1_c25 = structural.rc_beam_flexure_rect(120.0, 0.20, 0.45, 25.0)
+        self.assertIn(f"{r1_d42['A_s_cm2']:.2f}".replace(".", ","), ref01)
+        self.assertIn(f"{r1_c25['A_s_cm2']:.2f}".replace(".", ","), ref01)
+
+        ref07 = (ROOT / "examples" / "reference" / "REF-07.md").read_text(encoding="utf-8")
+        y_pa = (50.0 * (4.0 / 3.0) + 10.0 * 2.0) / 60.0
+        r7 = geotech.retaining_wall_stability(220.0, 1.40, 60.0, y_pa, 2.60, 0.55, 200.0)
+        self.assertIn(f"{r7['FS_overturning']:.3f}".replace(".", ","), ref07)
+        self.assertIn(f"{r7['sigma_max_kPa']:.2f}".replace(".", ","), ref07)
+
 
 if __name__ == "__main__":
     unittest.main()

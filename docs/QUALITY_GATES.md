@@ -1,6 +1,6 @@
-# Quality Gates — `conselho100` (`v2.1.0-rc.2` — Lote 1 de Profundidade de Engenharia)
+# Quality Gates — `conselho100` (Baseline Experimental Estabilizada — Uso Corporativo Assistido e Supervisionado)
 
-> **Regra de honestidade:** Nenhum gate é marcado `PASS` apenas por existência documental.
+> **Classificação oficial desta entrega:** **Baseline experimental para uso corporativo assistido e supervisionado.** Não declarada como release estável `v2.1.0` nem como software certificado. Nenhum gate é marcado `PASS` apenas por existência documental.
 
 | Gate | Escopo | Status Real | Evidência / Pendência |
 |---|---|---|---|

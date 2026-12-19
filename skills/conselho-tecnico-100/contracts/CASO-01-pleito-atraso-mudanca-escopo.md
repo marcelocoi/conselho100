@@ -1,6 +1,6 @@
-# Estudo de Caso Contratual Completo — `CASO-01`: Pleito de Prazo e Prolongamento por Alteração de Projeto
+# Exemplo Preliminar de Análise de Impacto de Prazo — `CASO-01`: Pleito por Alteração de Projeto
 
-> **Natureza:** Cenário 100% sintético para demonstração de profundidade em Administração Contratual (`M02`, `M03`, `M04`, `M05`). **Não substitui assessoria jurídica.**
+> **Classificação honesta:** **Exemplo preliminar de análise de impacto de prazo** (cenário 100% sintético, sem rede CPM integral nem *fragnet* executável anexada). **Não substitui cronograma auditado nem assessoria jurídica.**
 
 ## 1. Identificação do Contrato Sintético
 - **Instrumento:** Contrato Privado de Empreitada por Preço Global (`CT-SINT-2026-01`), regido pelo Código Civil Brasileiro.

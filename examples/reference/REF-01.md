@@ -54,8 +54,10 @@ $$f_{\text{imed}} = \frac{5}{384} \cdot \frac{q_{\text{serv}} \cdot L^4}{E_{ci} 
 | Variação | Parâmetro Alterado | Novo $A_s$ ($\text{cm}^2$) | Novo $x/d$ | Impacto |
 |---|---|---|---|---|
 | Base | $d = 0,45\text{ m}, f_{ck} = 30\text{ MPa}$ | $6,73$ | $0,2233$ | Referência |
-| Erro de execução de cobrimento | $d = 0,42\text{ m}$ ($-6,7\%$) | $7,28$ | $0,2606$ | $+8,2\%$ em $A_s$ |
-| Queda de resistência do concreto | $f_{ck} = 25\text{ MPa}$ | $6,83$ | $0,2745$ | $+1,5\%$ em $A_s$ |
+| Erro de execução de cobrimento | $d = 0,42\text{ m}$ ($-6,7\%$) | $7,34$ | $0,2606$ | $+9,0\%$ em $A_s$ |
+| Queda de resistência do concreto | $f_{ck} = 25\text{ MPa}$ | $6,89$ | $0,2741$ | $+2,3\%$ em $A_s$ |
+
+> **Nota normativa:** O limite de ductilidade $x/d \le 0,45$ aplica-se especificamente a concreto Grupo I ($f_{ck} \le 50\text{ MPa}$, ABNT NBR 6118:2023) e **não** constitui critério universal para concretos de alta resistência (Grupo II) ou outras normas.
 
 ## 17. Critérios de Aceitação, 18. Interfaces, 19. Limitações, 20. Conclusão, 21. Pendências e 22. Rastreabilidade
 - **Aceitação:** $x/d = 0,2233 \le 0,45$ (**OK**); $V_{Sd} \le V_{Rd2}$ (**OK**); estribo mínimo governa ($2,32\text{ cm}^2/\text{m}$).

@@ -76,8 +76,8 @@ class TestAllSixtyRoutines(unittest.TestCase):
         self.assertEqual(transport_paving.earthwork_swell_shrinkage(5000, 1.25)["V_loose_m3"], 6250.0)
 
     def test_electrical_hvac_10_routines(self) -> None:
-        self.assertGreater(electrical_hvac.three_phase_current(75, 380, 0.92)["I_A"], 120.0)
-        self.assertGreater(electrical_hvac.voltage_drop_three_phase_pct(120, 80, 0.387, 0.08, 380, 0.92)["delta_V_pct"], 1.0)
+        self.assertAlmostEqual(electrical_hvac.three_phase_current(75, 380, 0.92)["I_A"], 123.859, places=2)
+        self.assertAlmostEqual(electrical_hvac.voltage_drop_three_phase_pct(120, 80, 0.387, 0.08, 380, 0.92)["delta_V_pct"], 1.694, places=2)
         self.assertGreater(electrical_hvac.power_factor_capacitor_kvar(200, 0.78, 0.92)["Q_c_kVAr"], 70.0)
         self.assertAlmostEqual(electrical_hvac.transformer_loading_pct(385, 500)["loading_pct"], 77.0)
         self.assertGreater(electrical_hvac.short_circuit_symmetrical_ka(750, 380, 5.0)["I_cc_kA"], 20.0)
