@@ -1,6 +1,6 @@
 ---
 name: conselho-tecnico-100
-version: "1.2.2"
+version: "2.0.0"
 license: MIT
 compatibility: "Claude Code, Claude Projects, ChatGPT Projects, OpenAI Codex, Antigravity"
 description: "Usar para análise, auditoria, dimensionamento preliminar e decisões em qualquer ramo de engenharia, obra, produto, processo ou sistema, da viabilidade à desativação. Inclui cálculos baseados em normas brasileiras (ABNT NBR, DNIT, NRs), interfaces, contratos, planejamento, qualidade, riscos e conformidade."

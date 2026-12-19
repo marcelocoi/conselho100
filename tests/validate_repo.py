@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "1.2.2"
+EXPECTED_VERSION = "2.0.0"
 
 SECRET_PATTERNS = [
     (re.compile(r"gho_[A-Za-z0-9]{20,}"), "GitHub OAuth token"),

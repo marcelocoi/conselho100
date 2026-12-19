@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 
+## [2.0.0] - 2026-12-19
+
+### Adicionado (Conselho de Engenharia Corporativo 2.0)
+- **30 Módulos Corporativos (`M01`–`M30`)** integrados em `skills/conselho-tecnico-100/modules/` com carregamento seletivo.
+- **20 Tipologias de Empreendimentos** documentadas em `skills/conselho-tecnico-100/typologies/`.
+- **Motor de Cálculo Modular (`calc_engine/`)** com **60 novas rotinas determinísticas** em 6 disciplinas (`structural`, `geotech`, `hydraulics_sanitation`, `transport_paving`, `electrical_hvac`, `contracts_cost`), totalizando 66 rotinas validadas.
+- **Biblioteca de 100 Memórias de Cálculo e Estudos de Caso (15 seções)** em `examples/v2/` (`MEM-V2-001.md` a `MEM-V2-100.md`).
+- **300 Casos de Regressão** em `skills/conselho-tecnico-100/references/09-casos-de-teste.md`.
+
 ## [1.2.2] - 2026-12-19
 
 ### Corrigido (Hardening Final Incremental)
