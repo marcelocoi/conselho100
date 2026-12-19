@@ -13,7 +13,7 @@
     "shortDescription": "Auditoria de engenharia sênior (ABNT/DNIT)"
   },
   "name": "conselho100",
-  "version": "2.0.0",
+  "version": "2.1.0-rc.1",
   "description": "Auditoria multidisciplinar de projetos, obras, processos e sistemas de engenharia com 100 perspectivas simuladas, cinco níveis de análise e embasamento em normas brasileiras (ABNT NBR, DNIT, NRs).",
   "author": {
     "name": "COI Engenharia (coiengenharia.com.br)",

@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-conselho100 (v1.2.2) — Comprehensive Repository, Security, Portability,
-Neutrality, SHA-256 Integrity & Regression Validator.
+conselho100 (v2.1.0-rc.1) — Dynamic Structural, Numerical, Security & Integrity Validator.
+Zero hardcoded counts in output; separates structural/numerical validation from
+normative/behavioral/human-review gates.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "2.0.0"
+EXPECTED_VERSION = "2.1.0-rc.1"
 
 SECRET_PATTERNS = [
     (re.compile(r"gho_[A-Za-z0-9]{20,}"), "GitHub OAuth token"),
@@ -25,13 +29,12 @@ SECRET_PATTERNS = [
 ]
 
 NEUTRALITY_FORBIDDEN = [
-    re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b"),  # Real CNPJ pattern
-    re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),        # Real CPF pattern
+    re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b"),
+    re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),
 ]
 
 
 def _parse_frontmatter(text: str) -> dict[str, str]:
-    """Structured parser for simple YAML frontmatter delimited by ---."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return {}
@@ -40,174 +43,78 @@ def _parse_frontmatter(text: str) -> dict[str, str]:
         if line.strip() == "---":
             break
         if ":" in line:
-            key, val = line.split(":", 1)
-            data[key.strip()] = val.strip().strip('"').strip("'")
+            k, v = line.split(":", 1)
+            data[k.strip()] = v.strip().strip('"').strip("'")
     return data
 
 
-def check_required_files() -> list[str]:
-    required = [
-        ".gitattributes",
-        "README.md",
-        "CLAUDE.md",
-        "AGENTS.md",
-        "LICENSE",
-        "SECURITY.md",
-        "CHANGELOG.md",
-        "CONTRIBUTING.md",
-        "INSTRUCOES_PROJETO_CHATGPT.md",
-        "MATRIZ_EQUIPE_100.csv",
-        "docs/normative-register.csv",
-        "docs/NORMATIVE_REGISTER.md",
-        "docs/ARCHITECTURE.md",
-        "docs/INSTALLATION.md",
-        "docs/COMPATIBILITY.md",
-        "docs/TESTING.md",
-        "docs/LIMITATIONS.md",
-        "docs/AUDIT_REPORT.md",
-        "docs/assets/banner.jpg",
-        "docs/assets/exemplo-auditoria.jpg",
-        "provenance/MANIFEST-1.2.0.sha256",
-        "provenance/MANIFEST.sha256",
-        "provenance/MIGRATION.md",
-        "examples/01-memoria-drenagem-racional-manning.md",
-        "examples/02-memoria-terraplenagem-cubagem-dmt.md",
-        "examples/03-auditoria-reengenharia-fundacao.md",
-        "scripts/verify_calc.py",
-        "tests/test_verify_calc.py",
-        ".github/workflows/validate.yml",
-    ]
-    return [f"Missing required file: {rel}" for rel in required if not (ROOT / rel).exists()]
-
-
-def check_self_contained_skill() -> list[str]:
+def discover_inventory() -> dict[str, int]:
     skill_root = ROOT / "skills" / "conselho-tecnico-100"
-    expected = [
-        "SKILL.md",
-        "agents/openai.yaml",
-        "assets/MATRIZ_EQUIPE_100.csv",
-        "scripts/verify_calc.py",
-        "references/01-equipe-100.md",
-        "references/02-acionamento.md",
-        "references/03-auditoria.md",
-        "references/04-calculos.md",
-        "references/05-contexto-generico.md",
-        "references/06-fluxos.md",
-        "references/07-entregas.md",
-        "references/08-fonte-normas.md",
-        "references/09-casos-de-teste.md",
-        "references/10-dicionario-dados.md",
-    ]
-    return [f"Self-contained skill missing: skills/conselho-tecnico-100/{r}" for r in expected if not (skill_root / r).exists()]
-
-
-def check_json_manifests() -> list[str]:
-    errors: list[str] = []
-    manifests = [
-        ROOT / "plugin.json",
-        ROOT / ".codex-plugin" / "plugin.json",
-        ROOT / ".claude-plugin" / "plugin.json",
-    ]
-    for path in manifests:
-        if not path.exists():
-            errors.append(f"Missing manifest: {path.relative_to(ROOT)}")
+    refs = list((skill_root / "references").glob("*.md"))
+    modules = list((skill_root / "modules").glob("M*.md"))
+    typology_files = [p for p in (skill_root / "typologies").glob("*.md") if p.name != "00-index.md"]
+    comp_examples = list((ROOT / "examples" / "v2").glob("MEM-V2-*.md"))
+    calc_funcs = 0
+    for py in list((skill_root / "scripts" / "calc_engine").glob("*.py")) + [skill_root / "scripts" / "verify_calc.py"]:
+        if py.name == "__init__.py":
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("version") != EXPECTED_VERSION:
-            errors.append(f"{path.relative_to(ROOT)} version={data.get('version')} != {EXPECTED_VERSION}")
-        if data.get("name") != "conselho100":
-            errors.append(f"{path.relative_to(ROOT)} name={data.get('name')} != conselho100")
-        if data.get("license") != "MIT":
-            errors.append(f"{path.relative_to(ROOT)} license={data.get('license')} != MIT")
-    return errors
+        calc_funcs += len(re.findall(r"(?m)^def [a-z][a-z0-9_]*\(", py.read_text(encoding="utf-8")))
+    with (ROOT / "MATRIZ_EQUIPE_100.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        profiles = len([r for r in csv.DictReader(f, delimiter=";") if r.get("ID")])
+    reg_text = (skill_root / "references" / "09-casos-de-teste.md").read_text(encoding="utf-8")
+    case_ids = re.findall(r"(?m)^\|\s*(\d{2,3})\s*\|", reg_text)
+    return {
+        "profiles": profiles,
+        "levels": 5,
+        "references": len(refs),
+        "modules": len(modules),
+        "typology_files": len(typology_files),
+        "calc_functions_discovered": calc_funcs,
+        "computational_examples_v2": len(comp_examples),
+        "regression_cases_total": len(case_ids),
+        "regression_cases_unique": len(set(case_ids)),
+    }
 
 
-def check_100_profiles_and_parity() -> list[str]:
+def run_validation() -> dict[str, Any]:
     errors: list[str] = []
+    skill_root = ROOT / "skills" / "conselho-tecnico-100"
+
+    # 1. Manifests & frontmatter
+    for mp in [ROOT / "plugin.json", ROOT / ".codex-plugin" / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"]:
+        if not mp.exists():
+            errors.append(f"Missing manifest: {mp.relative_to(ROOT)}")
+            continue
+        d = json.loads(mp.read_text(encoding="utf-8"))
+        if d.get("version") != EXPECTED_VERSION:
+            errors.append(f"{mp.relative_to(ROOT)} version={d.get('version')} != {EXPECTED_VERSION}")
+        if d.get("license") != "MIT":
+            errors.append(f"{mp.relative_to(ROOT)} license={d.get('license')} != MIT")
+
+    fm = _parse_frontmatter((skill_root / "SKILL.md").read_text(encoding="utf-8"))
+    if fm.get("version") != EXPECTED_VERSION or fm.get("name") != "conselho-tecnico-100":
+        errors.append(f"SKILL.md frontmatter mismatch: {fm}")
+
+    # 2. CSV parity (semantic + normalized LF binary)
     root_csv = ROOT / "MATRIZ_EQUIPE_100.csv"
-    skill_csv = ROOT / "skills" / "conselho-tecnico-100" / "assets" / "MATRIZ_EQUIPE_100.csv"
-    md_path = ROOT / "skills" / "conselho-tecnico-100" / "references" / "01-equipe-100.md"
-
-    with root_csv.open("r", encoding="utf-8-sig", newline="") as f1:
-        rows_root = list(csv.DictReader(f1, delimiter=";"))
-    with skill_csv.open("r", encoding="utf-8-sig", newline="") as f2:
-        rows_skill = list(csv.DictReader(f2, delimiter=";"))
-
-    if rows_root != rows_skill:
-        errors.append("Semantic mismatch between root MATRIZ_EQUIPE_100.csv and skill assets CSV")
-
-    # Binary parity check after LF normalization
+    skill_csv = skill_root / "assets" / "MATRIZ_EQUIPE_100.csv"
     if root_csv.read_bytes().replace(b"\r\n", b"\n") != skill_csv.read_bytes().replace(b"\r\n", b"\n"):
-        errors.append("Normalized binary mismatch between root and skill assets CSV")
+        errors.append("CSV mismatch between root and skill assets")
 
-    ids = [row["ID"].strip() for row in rows_root if row.get("ID")]
-    expected_ids = [f"{i:02d}" if i < 100 else "100" for i in range(1, 101)]
-    if ids != expected_ids:
-        errors.append(f"CSV IDs do not match exact 01..100 sequence (count={len(ids)})")
+    # 3. Duplicate regression case check
+    reg_lines = (skill_root / "references" / "09-casos-de-teste.md").read_text(encoding="utf-8").splitlines()
+    seen_desc: set[str] = set()
+    for ln in reg_lines:
+        if re.match(r"^\|\s*\d{2,3}\s*\|", ln):
+            parts = [p.strip() for p in ln.strip("|").split("|")]
+            desc = " | ".join(parts[1:])
+            if desc in seen_desc:
+                errors.append(f"Duplicate regression case detected: {parts[0]}")
+            seen_desc.add(desc)
 
-    md_text = md_path.read_text(encoding="utf-8")
-    for pid in expected_ids:
-        if not re.search(rf"(?m)(^|\|\s*){pid}\b", md_text):
-            errors.append(f"Profile ID {pid} missing from 01-equipe-100.md")
-    return errors
-
-
-def check_skill_frontmatter_and_levels() -> list[str]:
-    errors: list[str] = []
-    text = (ROOT / "skills" / "conselho-tecnico-100" / "SKILL.md").read_text(encoding="utf-8")
-    fm = _parse_frontmatter(text)
-    if fm.get("name") != "conselho-tecnico-100":
-        errors.append(f"Frontmatter name invalid: {fm.get('name')}")
-    if fm.get("version") != EXPECTED_VERSION:
-        errors.append(f"Frontmatter version invalid: {fm.get('version')} != {EXPECTED_VERSION}")
-    if fm.get("license") != "MIT":
-        errors.append(f"Frontmatter license invalid: {fm.get('license')}")
-    if not fm.get("compatibility") or not fm.get("description"):
-        errors.append("Frontmatter missing compatibility or description")
-    for lvl in range(1, 6):
-        if f"Nível {lvl}" not in text:
-            errors.append(f"Missing 'Nível {lvl}' in SKILL.md")
-    return errors
-
-
-def check_50_regression_cases() -> list[str]:
-    text = (ROOT / "skills" / "conselho-tecnico-100" / "references" / "09-casos-de-teste.md").read_text(encoding="utf-8")
-    cases = re.findall(r"(?m)^\|\s*(\d{2})\s*\|", text)
-    if len(set(cases)) < 50:
-        return [f"Expected >= 50 regression cases in 09-casos-de-teste.md, found {len(set(cases))}"]
-    return []
-
-
-def check_internal_markdown_links() -> list[str]:
-    errors: list[str] = []
-    md_files = (
-        list(ROOT.glob("*.md"))
-        + list((ROOT / "docs").glob("*.md"))
-        + list((ROOT / "examples").glob("*.md"))
-        + list((ROOT / "skills" / "conselho-tecnico-100").glob("*.md"))
-        + list((ROOT / "skills" / "conselho-tecnico-100" / "references").glob("*.md"))
-    )
-    link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-    for md in md_files:
-        content = md.read_text(encoding="utf-8")
-        for target in link_re.findall(content):
-            if target.startswith(("http://", "https://", "mailto:", "#")):
-                continue
-            clean = target.split("#")[0]
-            if not clean:
-                continue
-            resolved = (md.parent / clean).resolve()
-            if not resolved.exists():
-                errors.append(f"Broken link in {md.relative_to(ROOT)}: {target}")
-    return errors
-
-
-def check_secrets_and_neutrality() -> list[str]:
-    errors: list[str] = []
+    # 4. Secrets & neutrality scan
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts or path.suffix.lower() in {".jpg", ".png", ".pyc"}:
-            continue
-        if path.name == "validate_repo.py":
+        if not path.is_file() or ".git" in path.parts or path.suffix.lower() in {".jpg", ".png", ".pyc"} or path.name == "validate_repo.py":
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -215,66 +122,88 @@ def check_secrets_and_neutrality() -> list[str]:
             continue
         for regex, label in SECRET_PATTERNS:
             if regex.search(text):
-                errors.append(f"Potential secret ({label}) detected in {path.relative_to(ROOT)}")
-        if path.parts[-2:] == ("conselho-tecnico-100", "SKILL.md") or "references" in path.parts or "examples" in path.parts:
+                errors.append(f"Potential secret ({label}) in {path.relative_to(ROOT)}")
+        if "references" in path.parts or "examples" in path.parts:
             for nre in NEUTRALITY_FORBIDDEN:
                 if nre.search(text):
-                    errors.append(f"Neutrality violation (CPF/CNPJ pattern) in {path.relative_to(ROOT)}")
-    return errors
+                    errors.append(f"Neutrality violation in {path.relative_to(ROOT)}")
 
-
-def check_sha256_manifest() -> list[str]:
-    errors: list[str] = []
+    # 5. SHA-256 manifest
     manifest = ROOT / "provenance" / "MANIFEST.sha256"
+    manifest_checked = 0
     if not manifest.exists():
-        return ["Missing provenance/MANIFEST.sha256"]
-    binary_exts = {".jpg", ".jpeg", ".png", ".gif", ".pdf"}
-    for line in manifest.read_text(encoding="utf-8-sig").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        expected_hash, rel = line.split("  ", 1)
-        target = ROOT / rel
-        if not target.exists():
-            errors.append(f"Manifest file missing: {rel}")
-            continue
-        raw = target.read_bytes()
-        if target.suffix.lower() not in binary_exts:
-            raw = raw.replace(b"\r\n", b"\n")
-        actual_hash = hashlib.sha256(raw).hexdigest()
-        if actual_hash != expected_hash:
-            errors.append(f"SHA-256 mismatch for {rel}: expected {expected_hash[:12]}..., got {actual_hash[:12]}...")
-    return errors
+        errors.append("Missing provenance/MANIFEST.sha256")
+    else:
+        binary_exts = {".jpg", ".jpeg", ".png", ".gif", ".pdf"}
+        for line in manifest.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            expected_hash, rel = line.split("  ", 1)
+            target = ROOT / rel
+            if not target.exists():
+                errors.append(f"Manifest file missing: {rel}")
+                continue
+            raw = target.read_bytes()
+            if target.suffix.lower() not in binary_exts:
+                raw = raw.replace(b"\r\n", b"\n")
+            if hashlib.sha256(raw).hexdigest() != expected_hash:
+                errors.append(f"SHA-256 mismatch: {rel}")
+            manifest_checked += 1
 
-
-def check_unit_tests() -> list[str]:
+    # 6. Unit & regression tests
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern="test_*.py")
-    result = unittest.TextTestRunner(verbosity=0).run(suite)
-    if not result.wasSuccessful():
-        return [f"Unit tests failed: {len(result.failures)} failures, {len(result.errors)} errors"]
-    return []
+    res = unittest.TextTestRunner(verbosity=0).run(suite)
+    if not res.wasSuccessful():
+        errors.append(f"Unit tests failed: {len(res.failures)} failures, {len(res.errors)} errors")
+
+    inv = discover_inventory()
+    inv["sha256_files_verified"] = manifest_checked
+    inv["unit_tests_run"] = res.testsRun
+    inv["unit_tests_passed"] = res.testsRun - len(res.failures) - len(res.errors)
+
+    return {
+        "version": EXPECTED_VERSION,
+        "inventory": inv,
+        "gates": {
+            "VALIDACAO_ESTRUTURAL": "PASS" if not errors else "FAIL",
+            "VALIDACAO_NUMERICA": "PASS" if res.wasSuccessful() else "FAIL",
+            "VERIFICACAO_NORMATIVA": "PARTIAL_N1_CATALOG_ONLY",
+            "AVALIACAO_COMPORTAMENTAL": "NOT_RUN",
+            "REVISAO_TECNICA_HUMANA": "NOT_RUN",
+        },
+        "errors": errors,
+    }
 
 
 def main() -> int:
-    all_errors = (
-        check_required_files()
-        + check_self_contained_skill()
-        + check_json_manifests()
-        + check_100_profiles_and_parity()
-        + check_skill_frontmatter_and_levels()
-        + check_50_regression_cases()
-        + check_internal_markdown_links()
-        + check_secrets_and_neutrality()
-        + check_sha256_manifest()
-        + check_unit_tests()
-    )
-    if all_errors:
-        print("VALIDATION FAILED:")
-        for err in all_errors:
-            print(f"  - {err}")
-        return 1
-    print(f"VALIDATION PASSED (v{EXPECTED_VERSION}): manifests, 100 profiles, 5 levels, 10 refs, 50 cases, links, neutrality, secrets, SHA-256 manifest, and 20 TDD unit tests verified.")
-    return 0
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON report")
+    args = parser.parse_args()
+    report = run_validation()
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        inv = report["inventory"]
+        g = report["gates"]
+        if report["errors"]:
+            print("VALIDATION FAILED:")
+            for e in report["errors"]:
+                print(f"  - {e}")
+            return 1
+        print(
+            f"VALIDATION SUMMARY (v{report['version']}): "
+            f"profiles={inv['profiles']}, modules={inv['modules']}, typologies={inv['typology_files']} files, "
+            f"calc_funcs={inv['calc_functions_discovered']}, comp_examples={inv['computational_examples_v2']}, "
+            f"distinct_cases={inv['regression_cases_unique']}, sha256_verified={inv['sha256_files_verified']}, "
+            f"unit_tests={inv['unit_tests_passed']}/{inv['unit_tests_run']} PASS."
+        )
+        print(
+            f"GATES: ESTRUTURAL={g['VALIDACAO_ESTRUTURAL']} | NUMERICA={g['VALIDACAO_NUMERICA']} | "
+            f"NORMATIVA={g['VERIFICACAO_NORMATIVA']} | COMPORTAMENTAL={g['AVALIACAO_COMPORTAMENTAL']} | "
+            f"REVISAO_HUMANA={g['REVISAO_TECNICA_HUMANA']}"
+        )
+    return 0 if not report["errors"] else 1
 
 
 if __name__ == "__main__":

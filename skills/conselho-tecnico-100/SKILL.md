@@ -1,6 +1,6 @@
 ---
 name: conselho-tecnico-100
-version: "2.0.0"
+version: "2.1.0-rc.1"
 license: MIT
 compatibility: "Claude Code, Claude Projects, ChatGPT Projects, OpenAI Codex, Antigravity"
 description: "Usar para análise, auditoria, dimensionamento preliminar e decisões em qualquer ramo de engenharia, obra, produto, processo ou sistema, da viabilidade à desativação. Inclui cálculos baseados em normas brasileiras (ABNT NBR, DNIT, NRs), interfaces, contratos, planejamento, qualidade, riscos e conformidade."
@@ -71,6 +71,13 @@ O plugin é **skills-only**: não contém servidor próprio, chave, acesso a Dri
 - [ ] Quantidades físicas não confundidas com faturadas, compradas ou previstas.
 - [ ] Conclusões separadas em fato/cálculo/premissa/inferência/recomendação/pendência.
 - [ ] Encaminhamentos, responsável, documentos faltantes e necessidade de aprovação explicitados.
+
+## Roteamento Modular Corporativo (v2.1 — Carregamento Seletivo)
+
+Para não sobrecarregar o contexto, **nunca carregar toda a biblioteca de uma vez**. Ao receber uma solicitação:
+1. Executar `scripts/router.py "<resumo da demanda>"` (ou aplicar o mesmo critério por disciplina/tipologia) para selecionar somente os módulos pertinentes em `modules/M01.md`..`M30.md`, o arquivo de tipologia em `typologies/00-index.md` e os submódulos de cálculo em `scripts/calc_engine/`.
+2. Consultar `references/01` a `10` apenas sob demanda (`05` isolamento, `04` cálculos, `08` normas, `09` regressão).
+3. Em caso de demanda ambígua (`ambiguous_fallback=true`), delimitar escopo e premissas neutras antes de acionar disciplinas específicas.
 
 ## Fontes de referência internas da skill
 
