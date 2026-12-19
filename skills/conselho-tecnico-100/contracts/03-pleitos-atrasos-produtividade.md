@@ -12,7 +12,9 @@ Nenhum pleito pode ser validado sem demonstrar **separadamente**:
 - **Time Impact Analysis (TIA):** inserção prospectiva de *fragnet* na atualização de cronograma vigente imediatamente anterior ao evento.
 - **Análise por Janelas (*Windows Analysis*):** avaliação retrospectiva período a período da evolução do caminho crítico real.
 - **As-Planned vs. As-Built / Collapsed As-Built:** comparação retrospectiva de linha de base vs. executado (sensível a atrasos concorrentes).
-- **Atrasos Concorrentes:** quando contratante e contratada atrasam o caminho crítico simultaneamente, a regra usual (salvo cláusula diversa) concede extensão de prazo (*EOT*) sem custo de prolongamento.
+- **Atrasos Concorrentes:** **não existe regra universal** aplicável a todos os contratos. O tratamento depende estritamente da cláusula contratual expressa, da jurisdição e do regime jurídico aplicável:
+  - No **Direito Brasileiro** (Código Civil art. 945 / Lei 14.133/2021), analisa-se a concorrência de culpas, a alocação contratual de riscos e a proporcionalidade do nexo causal; não se presume automaticamente "tempo sem dinheiro" (*time, no money*) sem previsão contratual ou análise jurídica.
+  - Em práticas internacionais (ex.: **SCL Delay & Disruption Protocol**, 2ª Ed.), a orientação usual para concorrência verdadeira (*true concurrency*) é avaliar extensão de prazo (*EOT*) sem compensação de custos de prolongamento — mas trata-se de **prática recomendada internacional**, nunca obrigação automática no Brasil.
 
 ## 3. Perda de Produtividade e Disputas
 - **Measured Mile (AACE RP 25R-03):** compara produtividade em trecho/período não impactado vs. trecho impactado comparável (`measured_mile_productivity_loss`).

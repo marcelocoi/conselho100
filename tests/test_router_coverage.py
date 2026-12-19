@@ -103,6 +103,25 @@ class TestRouter60EndUserCases(unittest.TestCase):
             self.assertTrue(res["ambiguous_fallback"])
             self.assertEqual(res["selected_modules"], ["M01", "M30"])
 
+    def test_fifth_audit_short_acronym_and_new_disciplines(self) -> None:
+        # "Detalhamento de esquadrias" MUST route to M15/M16 (NOT hydraulics via 'eta')
+        esq = router.route_request("Detalhamento de esquadrias")
+        self.assertFalse(esq["ambiguous_fallback"])
+        self.assertIn("M15", esq["selected_modules"])
+        self.assertNotIn("M17", esq["selected_modules"])
+
+        for q, exp in (
+            ("Projeto de gás combustível", "M17"),
+            ("Análise de acústica", "M15"),
+            ("Elevadores", "M15"),
+            ("Fiscalização de pintura", "M15"),
+            ("Projeto de água quente", "M17"),
+        ):
+            with self.subTest(query=q):
+                r = router.route_request(q)
+                self.assertFalse(r["ambiguous_fallback"], f"Fallback on: {q}")
+                self.assertIn(exp, r["selected_modules"])
+
 
 if __name__ == "__main__":
     unittest.main()
