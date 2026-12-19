@@ -150,3 +150,75 @@ def rc_column_slenderness(l_e_m: float, h_m: float) -> dict[str, Any]:
     else:
         cls = "acima_limite_nbr6118_lambda_200"
     return {"method": "Esbeltez Pilar Retangular (ABNT NBR 6118:2023)", "lambda": round(lam, 2), "classification": cls}
+
+
+def rc_punching_shear_stress(f_sd_kn: float, u_crit_m: float, d_m: float) -> dict[str, Any]:
+    """Tensão de cisalhamento por punção no contorno crítico C' (ABNT NBR 6118:2023)."""
+    fsd, u, d = _fin(f_sd_kn, "f_sd_kn"), _fin(u_crit_m, "u_crit_m"), _fin(d_m, "d_m")
+    if fsd <= 0 or u <= 0 or d <= 0:
+        raise ValueError("f_sd_kn, u_crit_m e d_m devem ser > 0.")
+    tau_sd_mpa = (fsd / (u * d)) / 1000.0
+    return {"method": "Punção Contorno Crítico (ABNT NBR 6118:2023)", "tau_Sd_MPa": round(tau_sd_mpa, 4)}
+
+
+def rc_slab_deflection_immediate(q_kn_m: float, span_m: float, e_ci_mpa: float, i_m4: float, coef: float = 5.0 / 384.0) -> dict[str, Any]:
+    """Flecha elástica imediata de viga/faixa de laje: f = coef * q * L^4 / (E * I) [mm]."""
+    q, l, e, i, c = _fin(q_kn_m, "q"), _fin(span_m, "L"), _fin(e_ci_mpa, "E"), _fin(i_m4, "I"), _fin(coef, "coef")
+    if q < 0 or l <= 0 or e <= 0 or i <= 0 or c <= 0:
+        raise ValueError("Parâmetros inválidos em rc_slab_deflection_immediate.")
+    f_m = c * q * (l ** 4) / (e * 1000.0 * i)
+    return {"method": "Flecha Elástica Imediata (ELS)", "deflection_mm": round(f_m * 1000.0, 3), "L_over_f": round(l / f_m, 1) if f_m > 0 else None}
+
+
+def rc_anchorage_length_basic(phi_mm: float, f_yd_mpa: float, f_bd_mpa: float) -> dict[str, Any]:
+    """Comprimento básico de ancoragem: lb = (phi / 4) * (f_yd / f_bd) [mm] (ABNT NBR 6118:2023)."""
+    ph, fyd, fbd = _fin(phi_mm, "phi_mm"), _fin(f_yd_mpa, "f_yd_mpa"), _fin(f_bd_mpa, "f_bd_mpa")
+    if ph <= 0 or fyd <= 0 or fbd <= 0:
+        raise ValueError("Parâmetros inválidos em rc_anchorage_length_basic.")
+    lb = (ph / 4.0) * (fyd / fbd)
+    return {"method": "Ancoragem Básica (ABNT NBR 6118:2023)", "l_b_mm": round(lb, 1)}
+
+
+def rc_min_reinforcement_beam(b_w_m: float, h_m: float, rho_min_pct: float = 0.15) -> dict[str, Any]:
+    """Armadura longitudinal mínima de viga: A_s,min = (rho_min/100) * b_w * h [cm²]."""
+    bw, h, rm = _fin(b_w_m, "b_w_m"), _fin(h_m, "h_m"), _fin(rho_min_pct, "rho_min_pct")
+    if bw <= 0 or h <= 0 or rm <= 0:
+        raise ValueError("Parâmetros inválidos em rc_min_reinforcement_beam.")
+    return {"method": "Armadura Mínima Viga (ABNT NBR 6118:2023)", "A_s_min_cm2": round((rm / 100.0) * bw * h * 1e4, 2)}
+
+
+def steel_tension_yield_rupture(a_g_cm2: float, a_e_cm2: float, f_y_mpa: float, f_u_mpa: float, gamma_a1: float = 1.10, gamma_a2: float = 1.35) -> dict[str, Any]:
+    """Tração em barra de aço: escoamento da seção bruta e ruptura da seção líquida efetiva (ABNT NBR 8800)."""
+    ag, ae, fy, fu, g1, g2 = _fin(a_g_cm2, "a_g"), _fin(a_e_cm2, "a_e"), _fin(f_y_mpa, "f_y"), _fin(f_u_mpa, "f_u"), _fin(gamma_a1, "g1"), _fin(gamma_a2, "g2")
+    if ag <= 0 or ae <= 0 or fy <= 0 or fu <= 0 or g1 <= 0 or g2 <= 0:
+        raise ValueError("Parâmetros inválidos em steel_tension_yield_rupture.")
+    nt_rd1 = (ag * 1e-4 * fy * 1000.0) / g1
+    nt_rd2 = (ae * 1e-4 * fu * 1000.0) / g2
+    return {"method": "Tração Aço (ABNT NBR 8800)", "Nt_Rd_yield_kN": round(nt_rd1, 2), "Nt_Rd_rupture_kN": round(nt_rd2, 2), "Nt_Rd_kN": round(min(nt_rd1, nt_rd2), 2)}
+
+
+def steel_compression_euler(e_mpa: float, i_cm4: float, k_l_m: float) -> dict[str, Any]:
+    """Carga crítica de flambagem elástica de Euler: N_e = pi^2 * E * I / (K*L)^2 [kN]."""
+    e, i, kl = _fin(e_mpa, "e_mpa"), _fin(i_cm4, "i_cm4"), _fin(k_l_m, "k_l_m")
+    if e <= 0 or i <= 0 or kl <= 0:
+        raise ValueError("Parâmetros inválidos em steel_compression_euler.")
+    ne_kn = (math.pi ** 2) * (e * 1000.0) * (i * 1e-8) / (kl * kl)
+    return {"method": "Flambagem Elástica de Euler", "N_e_kN": round(ne_kn, 2)}
+
+
+def wind_dynamic_pressure_nbr6123(v_0_m_s: float, s1: float, s2: float, s3: float) -> dict[str, Any]:
+    """Velocidade característica Vk e pressão dinâmica do vento q = 0.613 * Vk^2 [N/m²] (ABNT NBR 6123)."""
+    v0, a1, a2, a3 = _fin(v_0_m_s, "v_0"), _fin(s1, "s1"), _fin(s2, "s2"), _fin(s3, "s3")
+    if v0 <= 0 or a1 <= 0 or a2 <= 0 or a3 <= 0:
+        raise ValueError("Parâmetros inválidos em wind_dynamic_pressure_nbr6123.")
+    vk = v0 * a1 * a2 * a3
+    q_pa = 0.613 * vk * vk
+    return {"method": "Pressão Dinâmica do Vento (ABNT NBR 6123)", "V_k_m_s": round(vk, 3), "q_Pa": round(q_pa, 2), "q_kPa": round(q_pa / 1000.0, 4)}
+
+
+def prestress_loss_elastic_shortening(alpha_p: float, sigma_cp_mpa: float) -> dict[str, Any]:
+    """Perda imediata de protensão por encurtamento elástico do concreto: Δσ_p = alpha_p * sigma_cp [MPa]."""
+    ap, sc = _fin(alpha_p, "alpha_p"), _fin(sigma_cp_mpa, "sigma_cp_mpa")
+    if ap <= 0 or sc < 0:
+        raise ValueError("Parâmetros inválidos em prestress_loss_elastic_shortening.")
+    return {"method": "Perda de Protensão Encurtamento Elástico (ABNT NBR 6118)", "delta_sigma_p_MPa": round(ap * sc, 3)}

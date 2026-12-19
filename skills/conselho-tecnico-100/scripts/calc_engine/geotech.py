@@ -139,3 +139,58 @@ def infinite_slope_fs(
     term_phi = (1.0 - ru_v / (math.cos(b_rad) ** 2)) * (math.tan(p_rad) / math.tan(b_rad))
     fs = term_c + term_phi
     return {"method": "Talude Infinito (tensões efetivas — ABNT NBR 11682:2009)", "FS": round(fs, 3)}
+
+
+def elastic_settlement_shallow(q_kpa: float, b_m: float, e_s_kpa: float, nu: float, i_s: float = 1.0) -> dict[str, Any]:
+    """Recalque elástico imediato em fundação rasa: s = q * B * (1 - nu^2) * I_s / E_s [mm]."""
+    q, b, es, n, isv = _fin(q_kpa, "q"), _fin(b_m, "b"), _fin(e_s_kpa, "e_s"), _fin(nu, "nu"), _fin(i_s, "i_s")
+    if q < 0 or b <= 0 or es <= 0 or not (0.0 <= n < 0.5) or isv <= 0:
+        raise ValueError("Parâmetros inválidos em elastic_settlement_shallow.")
+    s_m = q * b * (1.0 - n * n) * isv / es
+    return {"method": "Recalque Elástico Imediato", "settlement_mm": round(s_m * 1000.0, 2)}
+
+
+def consolidation_settlement_1d(h0_m: float, e0: float, cc: float, sigma0_kpa: float, delta_sigma_kpa: float) -> dict[str, Any]:
+    """Recalque por adensamento primário 1D (argila normalmente adensada): s = (H0/(1+e0)) * Cc * log10((σ0+Δσ)/σ0) [mm]."""
+    h0, e, c, s0, ds = _fin(h0_m, "h0"), _fin(e0, "e0"), _fin(cc, "cc"), _fin(sigma0_kpa, "s0"), _fin(delta_sigma_kpa, "ds")
+    if h0 <= 0 or e <= 0 or c <= 0 or s0 <= 0 or ds < 0:
+        raise ValueError("Parâmetros inválidos em consolidation_settlement_1d.")
+    s_m = (h0 / (1.0 + e)) * c * math.log10((s0 + ds) / s0)
+    return {"method": "Adensamento Primário 1D (Terzaghi)", "settlement_mm": round(s_m * 1000.0, 2)}
+
+
+def pile_capacity_static_alpha(diam_m: float, length_m: float, q_p_kpa: float, f_s_kpa: float, fs: float = 2.0) -> dict[str, Any]:
+    """Capacidade de carga estática preliminar de estaca (ponta + atrito lateral — ABNT NBR 6122:2022)."""
+    d, l, qp, fs_l, fsv = _fin(diam_m, "d"), _fin(length_m, "l"), _fin(q_p_kpa, "qp"), _fin(f_s_kpa, "fs_l"), _fin(fs, "fs")
+    if d <= 0 or l <= 0 or qp < 0 or fs_l < 0 or fsv <= 1.0:
+        raise ValueError("Parâmetros inválidos em pile_capacity_static_alpha.")
+    ap = math.pi * d * d / 4.0
+    al = math.pi * d * l
+    r_ult = qp * ap + fs_l * al
+    return {"method": "Capacidade Estática Estaca (ABNT NBR 6122:2022)", "R_ult_kN": round(r_ult, 2), "R_adm_kN": round(r_ult / fsv, 2)}
+
+
+def anchored_wall_tieback_force(t_h_kn: float, angle_deg: float) -> dict[str, Any]:
+    """Força axial em tirante inclinado a partir da componente horizontal: T = T_h / cos(alpha) (ABNT NBR 5629)."""
+    th, ang = _fin(t_h_kn, "t_h_kn"), _fin(angle_deg, "angle_deg")
+    if th <= 0 or not (0.0 <= ang < 75.0):
+        raise ValueError("Parâmetros inválidos em anchored_wall_tieback_force.")
+    t_ax = th / math.cos(math.radians(ang))
+    return {"method": "Força Axial em Tirante (ABNT NBR 5629)", "T_axial_kN": round(t_ax, 2)}
+
+
+def soil_nailing_pullout_capacity(diam_m: float, length_bond_m: float, q_s_kpa: float, fs: float = 2.0) -> dict[str, Any]:
+    """Resistência ao arrancamento de grampo em solo grampeado."""
+    d, lb, qs, fsv = _fin(diam_m, "d"), _fin(length_bond_m, "lb"), _fin(q_s_kpa, "qs"), _fin(fs, "fs")
+    if d <= 0 or lb <= 0 or qs <= 0 or fsv <= 1.0:
+        raise ValueError("Parâmetros inválidos em soil_nailing_pullout_capacity.")
+    t_ult = math.pi * d * lb * qs
+    return {"method": "Arrancamento Solo Grampeado", "T_ult_kN": round(t_ult, 2), "T_adm_kN": round(t_ult / fsv, 2)}
+
+
+def darcy_seepage_flow(k_m_s: float, hydraulic_gradient: float, area_m2: float) -> dict[str, Any]:
+    """Vazão de percolação pela Lei de Darcy: Q = k * i * A [m³/s] (meio poroso saturado laminar)."""
+    kv, iv, av = _fin(k_m_s, "k"), _fin(hydraulic_gradient, "i"), _fin(area_m2, "A")
+    if kv <= 0 or iv < 0 or av <= 0:
+        raise ValueError("Parâmetros inválidos em darcy_seepage_flow.")
+    return {"method": "Lei de Darcy (fluxo laminar saturado)", "Q_m3_s": round(kv * iv * av, 8)}

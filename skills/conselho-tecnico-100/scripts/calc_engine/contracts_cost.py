@@ -92,3 +92,61 @@ def prolongation_cost(
         "mitigation_credit": round(mit, 2),
         "net_quantum": round(net, 2),
     }
+
+
+def npv_cashflow(rate: float, cashflows: list[float]) -> dict[str, Any]:
+    """Valor Presente Líquido (VPL/NPV) para fluxos periódicos [CF0, CF1, ..., CFn]."""
+    r = _fin(rate, "rate")
+    if r <= -1.0 or not isinstance(cashflows, list) or not cashflows:
+        raise ValueError("rate > -1.0 e lista não vazia de cashflows obrigatórios.")
+    cfs = [_fin(c, f"cf[{i}]") for i, c in enumerate(cashflows)]
+    npv = sum(c / ((1.0 + r) ** t) for t, c in enumerate(cfs))
+    return {"method": "VPL / NPV", "NPV": round(npv, 2)}
+
+
+def payback_simple_years(initial_investment: float, annual_net_cashflow: float) -> dict[str, Any]:
+    """Payback simples em anos."""
+    inv, ann = _fin(initial_investment, "initial_investment"), _fin(annual_net_cashflow, "annual_net_cashflow")
+    if inv <= 0 or ann <= 0:
+        raise ValueError("initial_investment e annual_net_cashflow devem ser > 0.")
+    return {"method": "Payback Simples", "years": round(inv / ann, 2)}
+
+
+def working_capital_need(monthly_cost: float, billing_cycle_days: float, supplier_days: float) -> dict[str, Any]:
+    """Necessidade preliminar de capital de giro por descasamento de caixa."""
+    mc, bc, sd = _fin(monthly_cost, "monthly_cost"), _fin(billing_cycle_days, "billing_cycle_days"), _fin(supplier_days, "supplier_days")
+    if mc < 0 or bc < 0 or sd < 0:
+        raise ValueError("Parâmetros inválidos em working_capital_need.")
+    gap_days = max(0.0, bc - sd)
+    ncg = (mc / 30.0) * gap_days
+    return {"method": "Necessidade de Capital de Giro (NCG)", "cash_gap_days": round(gap_days, 1), "NCG": round(ncg, 2)}
+
+
+def measured_mile_productivity_loss(unimpacted_rate: float, impacted_rate: float, impacted_quantity: float) -> dict[str, Any]:
+    """Perda de produtividade pelo método Measured Mile (AACE RP 25R-03): horas extras por queda de taxa."""
+    u, imp, qty = _fin(unimpacted_rate, "unimpacted_rate"), _fin(impacted_rate, "impacted_rate"), _fin(impacted_quantity, "impacted_quantity")
+    if u <= 0 or imp <= 0 or qty < 0:
+        raise ValueError("Parâmetros inválidos em measured_mile_productivity_loss.")
+    expected_hrs = qty / u
+    actual_hrs = qty / imp
+    loss_hrs = max(0.0, actual_hrs - expected_hrs)
+    return {"method": "Measured Mile (AACE RP 25R-03)", "expected_hours": round(expected_hrs, 2), "actual_hours": round(actual_hrs, 2), "loss_hours": round(loss_hrs, 2)}
+
+
+def cpm_activity_float(es: float, ef: float, ls: float, lf: float) -> dict[str, Any]:
+    """Folga total e indicação de criticidade CPM (PMI / ISO 21502)."""
+    esv, efv, lsv, lfv = _fin(es, "es"), _fin(ef, "ef"), _fin(ls, "ls"), _fin(lf, "lf")
+    if efv < esv or lfv < lsv:
+        raise ValueError("Datas CPM incoerentes (EF < ES ou LF < LS).")
+    tf = lsv - esv
+    return {"method": "CPM Total Float", "total_float": round(tf, 2), "is_critical": abs(tf) <= 1e-9}
+
+
+def learning_curve_wright(t1_hours: float, unit_n: int, learning_rate: float = 0.85) -> dict[str, Any]:
+    """Curva de aprendizagem de Wright: T_n = T_1 * n^(log2(r))."""
+    t1, r = _fin(t1_hours, "t1_hours"), _fin(learning_rate, "learning_rate")
+    if t1 <= 0 or not isinstance(unit_n, int) or isinstance(unit_n, bool) or unit_n < 1 or not (0.5 <= r <= 1.0):
+        raise ValueError("Parâmetros inválidos em learning_curve_wright.")
+    b = math.log(r, 2)
+    tn = t1 * (unit_n ** b)
+    return {"method": "Curva de Aprendizagem (Wright)", "T_n_hours": round(tn, 3)}
