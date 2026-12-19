@@ -52,8 +52,15 @@ def retaining_wall_stability(
     m = _fin(mu, "mu")
     qadm = _fin(q_adm_kpa, "q_adm_kpa")
 
+    fs_s_min = _fin(fs_slide_min, "fs_slide_min")
+    fs_o_min = _fin(fs_overturn_min, "fs_overturn_min")
+
     if w <= 0.0 or xw <= 0.0 or pah <= 0.0 or ypa <= 0.0 or b <= 0.0 or m <= 0.0 or qadm <= 0.0:
         raise ValueError("Todos os parâmetros físicos do muro devem ser > 0.")
+    if xw > b:
+        raise ValueError(f"Geometria incompatível: braço do peso x_w_m ({xw}) > base_b_m ({b}).")
+    if fs_s_min <= 1.0 or fs_o_min <= 1.0:
+        raise ValueError("Fatores de segurança mínimos (fs_slide_min, fs_overturn_min) devem ser > 1.0.")
 
     fs_slide = (w * m) / pah
     m_res = w * xw

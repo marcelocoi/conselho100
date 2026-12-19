@@ -85,7 +85,11 @@ def prolongation_cost(
     if daily < 0.0 or days < 0.0 or mit < 0.0:
         raise ValueError("daily_indirect_cost, excusable_compensable_days e mitigation_credit devem ser >= 0.")
     gross = daily * days
+    if not math.isfinite(gross):
+        raise ValueError("Overflow em prolongation_cost (gross_cost não finito).")
     net = max(0.0, gross - mit)
+    if not math.isfinite(net):
+        raise ValueError("Overflow em prolongation_cost (net_quantum não finito).")
     return {
         "method": "Prolongamento Preliminar (SCL Delay & Disruption Protocol)",
         "gross_cost": round(gross, 2),
@@ -138,8 +142,21 @@ def cpm_activity_float(es: float, ef: float, ls: float, lf: float) -> dict[str, 
     esv, efv, lsv, lfv = _fin(es, "es"), _fin(ef, "ef"), _fin(ls, "ls"), _fin(lf, "lf")
     if efv < esv or lfv < lsv:
         raise ValueError("Datas CPM incoerentes (EF < ES ou LF < LS).")
+    dur_early = efv - esv
+    dur_late = lfv - lsv
+    if not math.isclose(dur_early, dur_late, rel_tol=1e-6, abs_tol=1e-6):
+        raise ValueError(f"Durações cedo ({dur_early}) e tarde ({dur_late}) incompatíveis em cpm_activity_float.")
     tf = lsv - esv
-    return {"method": "CPM Total Float", "total_float": round(tf, 2), "is_critical": abs(tf) <= 1e-9}
+    if tf < -1e-9:
+        status = "folga_negativa_atraso"
+        is_crit = True
+    elif abs(tf) <= 1e-9:
+        status = "critico_folga_zero"
+        is_crit = True
+    else:
+        status = "com_folga_positiva"
+        is_crit = False
+    return {"method": "CPM Total Float", "total_float": round(tf, 2), "float_status": status, "is_critical": is_crit}
 
 
 def learning_curve_wright(t1_hours: float, unit_n: int, learning_rate: float = 0.85) -> dict[str, Any]:

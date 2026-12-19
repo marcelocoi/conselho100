@@ -113,6 +113,8 @@ def rc_beam_shear_model1(
         raise ValueError("v_sd_kn >= 0, b_w_m > 0 e d_m > 0 são obrigatórios.")
     if not (20.0 <= fck <= 50.0):
         raise ValueError("Rotina restrita a 20 <= f_ck <= 50 MPa.")
+    if fywk <= 0.0 or gc <= 0.0 or gs <= 0.0:
+        raise ValueError("f_ywk_mpa, gamma_c e gamma_s devem ser > 0.")
 
     alpha_v2 = 1.0 - fck / 250.0
     fcd_kpa = (fck / gc) * 1000.0
@@ -122,7 +124,11 @@ def rc_beam_shear_model1(
     v_c0 = 0.6 * fctd_kpa * bw * d
     v_sw = max(0.0, vsd - v_c0)
     fywd_kpa = min(fywk / gs, 435.0) * 1000.0
-    asw_s_cm2_m = (v_sw / (0.9 * d * fywd_kpa)) * 1e4
+    asw_calc_cm2_m = (v_sw / (0.9 * d * fywd_kpa)) * 1e4
+    # Armadura transversal mínima (ABNT NBR 6118:2023): rho_sw,min = 0.2 * fctm / fywk
+    rho_sw_min = 0.2 * (fctm_mpa / fywk)
+    asw_min_cm2_m = rho_sw_min * bw * 1e4
+    asw_adopted = max(asw_calc_cm2_m, asw_min_cm2_m)
 
     return {
         "method": "Cisalhamento Modelo I (ABNT NBR 6118:2023)",
@@ -130,7 +136,10 @@ def rc_beam_shear_model1(
         "strut_ok": vsd <= v_rd2,
         "V_c0_kN": round(v_c0, 2),
         "V_sw_kN": round(v_sw, 2),
-        "A_sw_over_s_cm2_m": round(asw_s_cm2_m, 2),
+        "A_sw_calc_over_s_cm2_m": round(asw_calc_cm2_m, 2),
+        "A_sw_min_over_s_cm2_m": round(asw_min_cm2_m, 2),
+        "A_sw_adopted_over_s_cm2_m": round(asw_adopted, 2),
+        "A_sw_over_s_cm2_m": round(asw_adopted, 2),
     }
 
 
