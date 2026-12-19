@@ -28,6 +28,13 @@ def _require_finite_number(value: Any, name: str) -> float:
     return val
 
 
+def _require_finite_output(value: float, name: str) -> float:
+    """Validate that an intermediate or final computed result is finite (blocks overflow/NaN)."""
+    if not math.isfinite(value):
+        raise ValueError(f"Overflow ou resultado não finito em '{name}': {value}")
+    return value
+
+
 def rational_method(c: float, intensity_mm_h: float, area_ha: float) -> dict[str, Any]:
     """
     Método Racional: Q = C * i * A / 360 [m^3/s].
@@ -49,8 +56,8 @@ def rational_method(c: float, intensity_mm_h: float, area_ha: float) -> dict[str
     if a_val <= 0.0:
         raise ValueError(f"Área 'area_ha' deve ser > 0: {a_val}")
 
-    q_raw = (c_val * i_val * a_val) / 360.0
-    area_km2_raw = a_val / 100.0
+    q_raw = _require_finite_output((c_val * i_val * a_val) / 360.0, "Q_m3_s_raw")
+    area_km2_raw = _require_finite_output(a_val / 100.0, "area_km2")
     return {
         "method": "Rational (DNIT IPR-724)",
         "Q_m3_s_raw": q_raw,
@@ -77,10 +84,13 @@ def manning_trapezoidal(
     Hipóteses e limites:
     - b_m >= 0 [m], z >= 0 [m/m], com (b_m > 0 ou z > 0) para seção válida.
     - y_m > 0 [m] (lâmina d'água positiva).
-    - 0 < slope <= 0.10 [m/m] (Manning assume escoamento uniforme com baixa/moderada declividade).
+    - 0 < slope <= 0.10 [m/m]: hipótese metodológica de pequena declividade para validade da
+      aproximação de escoamento uniforme de Manning (sin(θ) ≈ tan(θ), cos(θ) >= 0.995; não é
+      limite normativo universal).
     - n > 0 [s/m^(1/3)] (coeficiente de rugosidade positivo).
-    - Não aplica limites universais de velocidade sem fonte: `velocity_ok` só é avaliado
-      quando `v_min` e/ou `v_max` forem explicitamente fornecidos com `criteria_source`.
+    - Não aplica limites universais de velocidade sem fonte: quando `v_min` ou `v_max` for
+      informado, `criteria_source` não vazio é obrigatório (REG-01).
+    - `near_critical_band`: exige tupla/lista de 2 números finitos com 0 < low < high (REG-02).
     - Separa regime físico (`subcritico`, `critico`, `supercritico`) da faixa de alerta
       configurável `near_critical_band`. Estabilidade hidráulica completa exige análise de
       curva de remanso, condições de jusante e dissipação de energia.
@@ -104,14 +114,21 @@ def manning_trapezoidal(
     if n_val <= 0.0:
         raise ValueError(f"Rugosidade de Manning 'n' deve ser > 0: {n_val}")
 
-    area_raw = (b_val + z_val * y_val) * y_val
-    perimeter_raw = b_val + 2.0 * y_val * math.sqrt(1.0 + z_val * z_val)
-    rh_raw = area_raw / perimeter_raw
-    top_width_raw = b_val + 2.0 * z_val * y_val
-    hydraulic_depth_raw = area_raw / top_width_raw
-    velocity_raw = (1.0 / n_val) * (rh_raw ** (2.0 / 3.0)) * math.sqrt(s_val)
-    q_cap_raw = area_raw * velocity_raw
-    froude_raw = velocity_raw / math.sqrt(G * hydraulic_depth_raw)
+    if not isinstance(near_critical_band, (tuple, list)) or len(near_critical_band) != 2:
+        raise ValueError("near_critical_band deve ser tupla/lista de 2 valores numéricos (low, high).")
+    low_fr = _require_finite_number(near_critical_band[0], "near_critical_band[0]")
+    high_fr = _require_finite_number(near_critical_band[1], "near_critical_band[1]")
+    if low_fr <= 0.0 or low_fr >= high_fr:
+        raise ValueError(f"near_critical_band inválida (exige 0 < low < high): ({low_fr}, {high_fr})")
+
+    area_raw = _require_finite_output((b_val + z_val * y_val) * y_val, "area_m2_raw")
+    perimeter_raw = _require_finite_output(b_val + 2.0 * y_val * math.sqrt(1.0 + z_val * z_val), "perimeter_m")
+    rh_raw = _require_finite_output(area_raw / perimeter_raw, "hydraulic_radius_m")
+    top_width_raw = _require_finite_output(b_val + 2.0 * z_val * y_val, "top_width_m")
+    hydraulic_depth_raw = _require_finite_output(area_raw / top_width_raw, "hydraulic_depth_m")
+    velocity_raw = _require_finite_output((1.0 / n_val) * (rh_raw ** (2.0 / 3.0)) * math.sqrt(s_val), "velocity_m_s_raw")
+    q_cap_raw = _require_finite_output(area_raw * velocity_raw, "Q_cap_m3_s_raw")
+    froude_raw = _require_finite_output(velocity_raw / math.sqrt(G * hydraulic_depth_raw), "froude_raw")
 
     if math.isclose(froude_raw, 1.0, rel_tol=1e-3, abs_tol=1e-3):
         physical_regime = "critico"
@@ -120,11 +137,12 @@ def manning_trapezoidal(
     else:
         physical_regime = "supercritico"
 
-    low_fr, high_fr = near_critical_band
     near_critical_alert = low_fr <= froude_raw <= high_fr
 
     velocity_ok: bool | None = None
     if v_min is not None or v_max is not None:
+        if not isinstance(criteria_source, str) or not criteria_source.strip():
+            raise ValueError("criteria_source não vazio é obrigatório quando v_min ou v_max for informado (REG-01).")
         v_min_val = _require_finite_number(v_min, "v_min") if v_min is not None else 0.0
         v_max_val = _require_finite_number(v_max, "v_max") if v_max is not None else float("inf")
         if v_min_val < 0.0 or v_max_val <= 0.0 or v_min_val > v_max_val:
@@ -154,32 +172,72 @@ def manning_trapezoidal(
     }
 
 
-def solve_normal_depth_trapezoidal(
-    q_m3_s: float, b_m: float, z: float, slope: float, n: float, tol: float = 1e-6
-) -> float:
-    """Resolve a profundidade normal y_n [m] por bisseção para canal trapezoidal."""
+def solve_normal_depth_trapezoidal_detailed(
+    q_m3_s: float,
+    b_m: float,
+    z: float,
+    slope: float,
+    n: float,
+    tol: float = 1e-6,
+    max_iter: int = 200,
+) -> dict[str, Any]:
+    """
+    Resolve a profundidade normal y_n [m] por bisseção para canal trapezoidal,
+    retornando diagnóstico de convergência, iterações e erro residual relativo (REG-03/REG-04).
+    """
     q_target = _require_finite_number(q_m3_s, "q_m3_s")
+    tol_val = _require_finite_number(tol, "tol")
     if q_target <= 0.0:
         raise ValueError(f"Vazão 'q_m3_s' deve ser > 0: {q_target}")
-    # Validate geometry/slope/n via a probe call
+    if tol_val <= 0.0:
+        raise ValueError(f"Tolerância 'tol' deve ser > 0 (REG-03): {tol_val}")
+    if not isinstance(max_iter, int) or isinstance(max_iter, bool) or max_iter <= 0:
+        raise ValueError("max_iter deve ser inteiro positivo.")
+
+    # Validate geometry/slope/n
     manning_trapezoidal(b_m=b_m, z=z, y_m=0.1, slope=slope, n=n)
 
     lo, hi = 1e-6, 100.0
+    while manning_trapezoidal(b_m=b_m, z=z, y_m=lo, slope=slope, n=n)["Q_cap_m3_s_raw"] > q_target:
+        lo *= 0.1
+        if lo < 1e-18:
+            raise ValueError("Vazão abaixo do limite inferior numérico de convergência.")
+
     while manning_trapezoidal(b_m=b_m, z=z, y_m=hi, slope=slope, n=n)["Q_cap_m3_s_raw"] < q_target:
         hi *= 2.0
         if hi > 1e5:
-            raise ValueError("Não foi possível convergir a profundidade normal.")
+            raise ValueError("Não foi possível enquadrar a profundidade normal no limite superior.")
 
-    for _ in range(100):
+    residual_rel = float("inf")
+    mid = 0.5 * (lo + hi)
+    for it in range(1, max_iter + 1):
         mid = 0.5 * (lo + hi)
         q_mid = manning_trapezoidal(b_m=b_m, z=z, y_m=mid, slope=slope, n=n)["Q_cap_m3_s_raw"]
-        if abs(q_mid - q_target) <= tol * q_target:
-            return mid
+        residual_rel = abs(q_mid - q_target) / q_target
+        if residual_rel <= tol_val:
+            return {
+                "y_n_m": mid,
+                "converged": True,
+                "iterations": it,
+                "residual_rel": residual_rel,
+            }
         if q_mid < q_target:
             lo = mid
         else:
             hi = mid
-    return 0.5 * (lo + hi)
+
+    raise ValueError(
+        f"Profundidade normal não convergiu em {max_iter} iterações (residual_rel={residual_rel:.3e} > tol={tol_val})."
+    )
+
+
+def solve_normal_depth_trapezoidal(
+    q_m3_s: float, b_m: float, z: float, slope: float, n: float, tol: float = 1e-6
+) -> float:
+    """Resolve a profundidade normal y_n [m] (interface compatível; levanta ValueError se não convergir)."""
+    return solve_normal_depth_trapezoidal_detailed(
+        q_m3_s=q_m3_s, b_m=b_m, z=z, slope=slope, n=n, tol=tol
+    )["y_n_m"]
 
 
 def earthwork_cubage(length_m: float, a1_m2: float, am_m2: float, a2_m2: float) -> dict[str, Any]:
@@ -292,15 +350,20 @@ def delta_cost(
     na = _require_finite_number(new_aux, "new_aux")
     aa = _require_finite_number(avoided_aux, "avoided_aux")
 
-    total_base = bd + aa
-    total_new = nd + na
-    dc_raw = total_new - total_base
+    total_base = _require_finite_output(bd + aa, "total_base")
+    total_new = _require_finite_output(nd + na, "total_new")
+    dc_raw = _require_finite_output(total_new - total_base, "delta_C_raw")
 
     if total_base == 0.0:
         pct = None
         pct_status = "INDEFINIDO_BASE_NULA"
+    elif total_base < 0.0:
+        # Custos negativos representam créditos/receitas líquidas; variação percentual sobre base
+        # negativa inverte o sinal e induz erro contábil/contratual (REG-06).
+        pct = None
+        pct_status = "INDEFINIDO_BASE_NEGATIVA_CREDITO"
     else:
-        pct = round((dc_raw / total_base) * 100.0, 2)
+        pct = round(_require_finite_output((dc_raw / total_base) * 100.0, "delta_pct"), 2)
         pct_status = "DEFINIDO"
 
     return {
@@ -351,7 +414,7 @@ def main() -> None:
     parser.add_argument("--self-check", action="store_true", help="Run all 3 repository example calculations")
     args = parser.parse_args()
     if args.self_check:
-        print(json.dumps(run_examples_self_check(), indent=2, ensure_ascii=False))
+        print(json.dumps(run_examples_self_check(), indent=2, ensure_ascii=False, allow_nan=False))
     else:
         parser.print_help()
 

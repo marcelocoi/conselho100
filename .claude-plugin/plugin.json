@@ -1,9 +1,10 @@
 {
   "name": "conselho100",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Auditoria multidisciplinar de engenharia com 100 perspectivas simuladas, 5 níveis de análise e embasamento em normas brasileiras (ABNT NBR, DNIT, NRs).",
   "author": {
-    "name": "Marcelo COI — Conselho Técnico de Engenharia"
+    "name": "COI Engenharia (coiengenharia.com.br)",
+    "url": "https://coiengenharia.com.br"
   },
   "repository": "https://github.com/marcelocoi/conselho100",
   "license": "MIT",

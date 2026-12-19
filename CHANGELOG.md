@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 
+## [1.2.2] - 2026-12-19
+
+### Corrigido (Hardening Final Incremental)
+- **Normalização e integridade:** Criado `.gitattributes` (política LF para texto e preservação de binários), paridade semântica + binária normalizada das matrizes CSV, documentação da divergência histórica de CRLF em `provenance/MANIFEST-1.2.0.sha256` (preservado sem alteração) e verificação obrigatória de `provenance/MANIFEST.sha256` no CI.
+- **Correções numéricas TDD (`REG-01` a `REG-06`):** Fonte não vazia obrigatória para limites de velocidade em Manning (`REG-01`), validação de `near_critical_band` (`REG-02`), tolerância positiva em `solve_normal_depth_trapezoidal` (`REG-03`), diagnóstico de convergência e busca adaptativa para vazões muito baixas (`REG-04`), bloqueio de overflow/NaN em resultados e JSON `allow_nan=False` (`REG-05`), e regra contábil explícita `INDEFINIDO_BASE_NEGATIVA_CREDITO` para base negativa em `delta_cost` (`REG-06`).
+- **Validação estrutural:** Parser estruturado de frontmatter YAML, verificação de links em todos os Markdown (incluindo `references/` e `examples/`), checagem real de neutralidade e 20 testes unitários.
+- **Engenharia & Autoria:** Documentada a hipótese metodológica `slope <= 0.10` em Manning ($\cos\theta \ge 0,995$), diferenciada margem de projeto de aprovação normativa em `examples/01` e vinculada oficialmente a criadora `coiengenharia.com.br`.
+
 ## [1.2.1] - 2026-12-19
 
 ### Corrigido (Hardening & Auditoria Final)
