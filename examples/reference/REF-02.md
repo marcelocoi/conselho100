@@ -1,64 +1,33 @@
-# REF-02 — Pilar de Concreto Armado — Esbeltez e Esforços Combinados
+# REF-02 — Memória de Cálculo Completa (Preliminar): Pilar de Concreto Armado — Esbeltez, 2ª Ordem e Verificação Preliminar
 
-## 1. Identificação
-- **Código:** `REF-02` | **Módulo:** `M13` | **Classificação:** Memória de Referência Sintética (22 seções)
+> **Classificação:** Verificação preliminar completa (cenário 100% sintético). **Não substitui projeto executivo, assessoria jurídica ou ART/RRT.**
 
-## 2. Revisão
-- **Rev. 01** — 2026-12-19 (`v2.1.0-rc.2`, cenário 100% sintético).
+## 1. Identificação e 2. Revisão
+- **Código:** `REF-02` | **Revisão:** `Rev. 02` (2026-12-19) | **Módulo:** `M13` | **Perfis:** `#91`, `#92`, `#98`, `#99`.
 
-## 3. Objetivo
-- Demonstrar verificação preliminar auditável para `Pilar de Concreto Armado — Esbeltez e Esforços Combinados`.
+## 3. Objetivo e 4. Escopo
+- Demonstrar verificação preliminar auditável com equações explícitas e substituições passo a passo para `Pilar de Concreto Armado — Esbeltez, 2ª Ordem e Verificação Preliminar`.
 
-## 4. Escopo
-- Verificação preliminar de engenharia; não substitui projeto executivo nem ART/RRT.
+## 5–7. Dados Numéricos, Geometria e Condições de Contorno
+- Seção retangular $b = 0,40\text{ m}$, $h = 0,25\text{ m}$, comprimento equivalente $l_e = 3,00\text{ m}$, $N_d = 1.200\text{ kN}$, $f_{ck} = 30\text{ MPa}$. (`PREMISSA EXPLÍCITA`, cenário neutro).
 
-## 5. Dados Numéricos
-- Seção 25x40 cm, le=3,00 m, Nd=1200 kN, fck=30 MPa (`PREMISSA EXPLÍCITA`).
+## 8. Hipóteses e 9. Normas
+- Domínio físico validado no `calc_engine`; **Normas:** **ABNT NBR 6118:2023 + NBR 8681:2025** (ver `docs/normative-register.csv`).
 
-## 6. Geometria
-- Conforme dados numéricos da Seção 5.
+## 10–14. Equações Explícitas, Unidades e Substituição Numérica Passo a Passo
+$$i = \frac{h}{\sqrt{12}} = \frac{0,25}{3,4641} = 0,07217\text{ m}, \qquad \lambda = \frac{l_e}{i} = \frac{\sqrt{12} \cdot l_e}{h} = \frac{3,4641 \times 3,00}{0,25} = \mathbf{41,57}$$
+- Tensão normal adimensional: $\nu = \frac{N_d}{A_c \cdot f_{cd}} = \frac{1200}{(0,40 \times 0,25) \times 21.428,6} = \mathbf{0,560}$.
+- Classificação: $35 < \lambda = 41,57 \le 90 \Rightarrow$ **pilar medianamente esbelto** (efeitos locais de 2ª ordem obrigatórios).
 
-## 7. Condições de Contorno
-- Cenário neutro isolado (`05-contexto-generico.md`).
-
-## 8. Hipóteses
-- Aplicabilidade restrita ao domínio físico e às hipóteses do método analítico adotado.
-
-## 9. Normas
-- **ABNT NBR 6118:2023 + NBR 8681:2025** (ver `docs/normative-register.csv` para estado `N0`/`N1` e limitações de acesso).
-
-## 10. Equações
-- Equações canônicas documentadas em `skills/conselho-tecnico-100/scripts/calc_engine/`.
-
-## 11. Unidades
-- Sistema Internacional (SI): m, kN, kPa, MPa, m³/s, kW, dias, R$.
-
-## 12. Substituição Numérica
-- Entradas da Seção 5 aplicadas diretamente nas equações canônicas sem arredondamento intermediário.
-
-## 13. Resultados Intermediários e 14. Resultado Final
-- lambda = sqrt(12)*3,00/0,25 = 41,57 (pilar medianamente esbelto — 2ª ordem obrigatória)
-
-## 15. Verificação Independente
-- Checagem analítica: raio de giração i = h/sqrt(12) = 0,07217 m; lambda = le/i = 3,00/0,07217 = 41,57.
+## 15. Verificação Independente (Método Analítico Direto)
+- Checagem via momento de inércia $I = \frac{bh^3}{12} = 5,2083 \times 10^{-4}\text{ m}^4$, $A = 0,10\text{ m}^2$, $i = \sqrt{I/A} = 0,07217\text{ m} \Rightarrow \lambda = 3,00/0,07217 = 41,57$ (exato).
 
 ## 16. Sensibilidade Calculada
-- Aumento de le para 3,60 m (+20%) eleva lambda para 49,88, exigindo aumento da rigidez ou armadura.
+| Cenário | $l_e$ (m) | $\lambda$ | Impacto |
+|---|---|---|---|
+| Base | 3,00 | 41,57 | 2ª ordem obrigatória |
+| Pé-direito +20% | 3,60 | 49,88 | Exige aumento de rigidez/armadura |
 
-## 17. Critérios de Aceitação
-- Conformidade simultânea com limites normativos vigentes, critérios contratuais e ensaios de campo.
-
-## 18. Interfaces
-- Compatibilização obrigatória com `#91` (Contraditório), `#92` (Controle Documental), `#98` (Cálculo) e `#99` (Normas).
-
-## 19. Limitações
-- Não substitui software certificado, ensaios laboratoriais/de campo, assessoria jurídica ou ART/RRT.
-
-## 20. Conclusão
-- `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada às pendências da Seção 21.
-
-## 21. Pendências
-- Confirmar dados reais de campo/sondagem/contrato, texto integral da norma aplicável e emissão de ART/RRT.
-
-## 22. Rastreabilidade
-- Motor: `skills/conselho-tecnico-100/scripts/calc_engine/` | Testes: `tests/test_v21_hardening.py` e `tests/test_calc_engine_v2.py`.
+## 17–22. Critérios de Aceitação, Interfaces, Limitações, Conclusão, Pendências e Rastreabilidade
+- **Conclusão:** `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada a dados reais de campo/contrato, texto integral da norma aplicável e emissão de ART/RRT.
+- **Rastreabilidade:** `skills/conselho-tecnico-100/scripts/calc_engine/` | `tests/test_calc_engine_v2.py` e `tests/test_v21_hardening.py`.

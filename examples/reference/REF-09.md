@@ -1,64 +1,33 @@
-# REF-09 — Estrutura Metálica — Tração e Flambagem Elástica de Euler
+# REF-09 — Memória de Cálculo Completa (Preliminar): Estrutura Metálica — Tração (NBR 8800) e Flambagem Elástica de Euler
 
-## 1. Identificação
-- **Código:** `REF-09` | **Módulo:** `M14` | **Classificação:** Memória de Referência Sintética (22 seções)
+> **Classificação:** Verificação preliminar completa (cenário 100% sintético). **Não substitui projeto executivo, assessoria jurídica ou ART/RRT.**
 
-## 2. Revisão
-- **Rev. 01** — 2026-12-19 (`v2.1.0-rc.2`, cenário 100% sintético).
+## 1. Identificação e 2. Revisão
+- **Código:** `REF-09` | **Revisão:** `Rev. 02` (2026-12-19) | **Módulo:** `M14` | **Perfis:** `#91`, `#92`, `#98`, `#99`.
 
-## 3. Objetivo
-- Demonstrar verificação preliminar auditável para `Estrutura Metálica — Tração e Flambagem Elástica de Euler`.
+## 3. Objetivo e 4. Escopo
+- Demonstrar verificação preliminar auditável com equações explícitas e substituições passo a passo para `Estrutura Metálica — Tração (NBR 8800) e Flambagem Elástica de Euler`.
 
-## 4. Escopo
-- Verificação preliminar de engenharia; não substitui projeto executivo nem ART/RRT.
+## 5–7. Dados Numéricos, Geometria e Condições de Contorno
+- Aço MR250 ($f_y = 250\text{ MPa}, f_u = 400\text{ MPa}$), $A_g = 25\text{ cm}^2$, $A_e = 20\text{ cm}^2$, $\gamma_{a1} = 1,10, \gamma_{a2} = 1,35$; Pilar: $E = 200\text{ GPa}, I = 4.500\text{ cm}^4, KL = 4,5\text{ m}$. (`PREMISSA EXPLÍCITA`, cenário neutro).
 
-## 5. Dados Numéricos
-- Ag=25 cm², Ae=20 cm², fy=250 MPa, fu=400 MPa; Euler: E=200 GPa, I=4500 cm⁴, KL=4,5 m (`PREMISSA EXPLÍCITA`).
+## 8. Hipóteses e 9. Normas
+- Domínio físico validado no `calc_engine`; **Normas:** **ABNT NBR 8800** (ver `docs/normative-register.csv`).
 
-## 6. Geometria
-- Conforme dados numéricos da Seção 5.
+## 10–14. Equações Explícitas, Unidades e Substituição Numérica Passo a Passo
+$$N_{t,Rd1} = \frac{A_g f_y}{\gamma_{a1}} = \frac{25 \times 10^{-4} \times 250.000}{1,10} = \mathbf{568,18\text{ kN}}, \qquad N_{t,Rd2} = \frac{A_e f_u}{\gamma_{a2}} = \frac{20 \times 10^{-4} \times 400.000}{1,35} = \mathbf{592,59\text{ kN}}$$
+$$N_{t,Rd} = \min(568,18;\; 592,59) = \mathbf{568,18\text{ kN}} \quad (\text{escoamento governa})$$
+$$N_e = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 200 \times 10^6 \times 4.500 \times 10^{-8}}{4,5^2} = \mathbf{4.386,49\text{ kN}}$$
 
-## 7. Condições de Contorno
-- Cenário neutro isolado (`05-contexto-generico.md`).
-
-## 8. Hipóteses
-- Aplicabilidade restrita ao domínio físico e às hipóteses do método analítico adotado.
-
-## 9. Normas
-- **ABNT NBR 8800** (ver `docs/normative-register.csv` para estado `N0`/`N1` e limitações de acesso).
-
-## 10. Equações
-- Equações canônicas documentadas em `skills/conselho-tecnico-100/scripts/calc_engine/`.
-
-## 11. Unidades
-- Sistema Internacional (SI): m, kN, kPa, MPa, m³/s, kW, dias, R$.
-
-## 12. Substituição Numérica
-- Entradas da Seção 5 aplicadas diretamente nas equações canônicas sem arredondamento intermediário.
-
-## 13. Resultados Intermediários e 14. Resultado Final
-- Nt,Rd=min(568,18; 592,59)=568,18 kN; Ne=4386,49 kN
-
-## 15. Verificação Independente
-- Checagem: 25e-4*250e3/1,10 = 568,18 kN (escoamento governa sobre ruptura).
+## 15. Verificação Independente (Método Analítico Direto)
+- Checagem: $A_e/A_g = 0,80$; razão $N_{t,Rd2}/N_{t,Rd1} = 1,043 > 1,0$, confirmando que o escoamento da seção bruta governa.
 
 ## 16. Sensibilidade Calculada
-- Aumento de KL de 4,5 para 5,5 m reduz Ne em -33,1% (para 2936,0 kN).
+| Comprimento $KL$ (m) | $N_e$ (kN) | Variação |
+|---|---|---|
+| 4,50 (Base) | 4.386,49 | Referência |
+| 5,50 | 2.936,00 | $-33,1\%$ |
 
-## 17. Critérios de Aceitação
-- Conformidade simultânea com limites normativos vigentes, critérios contratuais e ensaios de campo.
-
-## 18. Interfaces
-- Compatibilização obrigatória com `#91` (Contraditório), `#92` (Controle Documental), `#98` (Cálculo) e `#99` (Normas).
-
-## 19. Limitações
-- Não substitui software certificado, ensaios laboratoriais/de campo, assessoria jurídica ou ART/RRT.
-
-## 20. Conclusão
-- `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada às pendências da Seção 21.
-
-## 21. Pendências
-- Confirmar dados reais de campo/sondagem/contrato, texto integral da norma aplicável e emissão de ART/RRT.
-
-## 22. Rastreabilidade
-- Motor: `skills/conselho-tecnico-100/scripts/calc_engine/` | Testes: `tests/test_v21_hardening.py` e `tests/test_calc_engine_v2.py`.
+## 17–22. Critérios de Aceitação, Interfaces, Limitações, Conclusão, Pendências e Rastreabilidade
+- **Conclusão:** `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada a dados reais de campo/contrato, texto integral da norma aplicável e emissão de ART/RRT.
+- **Rastreabilidade:** `skills/conselho-tecnico-100/scripts/calc_engine/` | `tests/test_calc_engine_v2.py` e `tests/test_v21_hardening.py`.

@@ -1,64 +1,32 @@
-# REF-15 — Contrato e Pleito — Reajuste Lei 14.133 e Prolongamento SCL
+# REF-15 — Memória de Cálculo Completa (Preliminar): Contrato e Pleito — Reajuste Lei 14.133/2021 e Prolongamento (SCL)
 
-## 1. Identificação
-- **Código:** `REF-15` | **Módulo:** `M02/M03` | **Classificação:** Memória de Referência Sintética (22 seções)
+> **Classificação:** Verificação preliminar completa (cenário 100% sintético). **Não substitui projeto executivo, assessoria jurídica ou ART/RRT.**
 
-## 2. Revisão
-- **Rev. 01** — 2026-12-19 (`v2.1.0-rc.2`, cenário 100% sintético).
+## 1. Identificação e 2. Revisão
+- **Código:** `REF-15` | **Revisão:** `Rev. 02` (2026-12-19) | **Módulo:** `M02/M03` | **Perfis:** `#91`, `#92`, `#98`, `#99`.
 
-## 3. Objetivo
-- Demonstrar verificação preliminar auditável para `Contrato e Pleito — Reajuste Lei 14.133 e Prolongamento SCL`.
+## 3. Objetivo e 4. Escopo
+- Demonstrar verificação preliminar auditável com equações explícitas e substituições passo a passo para `Contrato e Pleito — Reajuste Lei 14.133/2021 e Prolongamento (SCL)`.
 
-## 4. Escopo
-- Verificação preliminar de engenharia; não substitui projeto executivo nem ART/RRT.
+## 5–7. Dados Numéricos, Geometria e Condições de Contorno
+- Saldo contratual $P_0 = \text{R\$ } 2.500.000,00$, $I_0 = 1.000, I_1 = 1.075$; Prolongamento: 20 dias compensáveis $\times \text{R\$ } 3.500/\text{dia}$, mitigação $= \text{R\$ } 10.000,00$. (`PREMISSA EXPLÍCITA`, cenário neutro).
 
-## 5. Dados Numéricos
-- P0=R$ 2.500.000, I0=1000, I1=1075; prolongamento 20 dias x R$ 3.500/dia - R$ 10.000 mitigação (`PREMISSA EXPLÍCITA`).
+## 8. Hipóteses e 9. Normas
+- Domínio físico validado no `calc_engine`; **Normas:** **Lei 14.133/2021 + SCL Protocol** (ver `docs/normative-register.csv`).
 
-## 6. Geometria
-- Conforme dados numéricos da Seção 5.
+## 10–14. Equações Explícitas, Unidades e Substituição Numérica Passo a Passo
+$$R = P_0 \cdot \frac{I_1 - I_0}{I_0} = 2.500.000 \times \frac{1.075 - 1.000}{1.000} = \mathbf{\text{R\$ } 187.500,00} \quad (+7,50\%)$$
+$$Q_{\text{líq}} = (20 \times 3.500) - 10.000 = 70.000 - 10.000 = \mathbf{\text{R\$ } 60.000,00}$$
 
-## 7. Condições de Contorno
-- Cenário neutro isolado (`05-contexto-generico.md`).
-
-## 8. Hipóteses
-- Aplicabilidade restrita ao domínio físico e às hipóteses do método analítico adotado.
-
-## 9. Normas
-- **Lei 14.133/2021 + SCL Protocol** (ver `docs/normative-register.csv` para estado `N0`/`N1` e limitações de acesso).
-
-## 10. Equações
-- Equações canônicas documentadas em `skills/conselho-tecnico-100/scripts/calc_engine/`.
-
-## 11. Unidades
-- Sistema Internacional (SI): m, kN, kPa, MPa, m³/s, kW, dias, R$.
-
-## 12. Substituição Numérica
-- Entradas da Seção 5 aplicadas diretamente nas equações canônicas sem arredondamento intermediário.
-
-## 13. Resultados Intermediários e 14. Resultado Final
-- Reajuste R = R$ 187.500,00 (+7,5%); Prolongamento líquido = R$ 60.000,00
-
-## 15. Verificação Independente
-- Checagem: 2500000*(75/1000)=187500; 20*3500 - 10000 = 60000.
+## 15. Verificação Independente (Método Analítico Direto)
+- Checagem: $P_1 = 2.500.000 \times 1,075 = 2.687.500,00$; $P_1 - P_0 = 187.500,00$ (exato).
 
 ## 16. Sensibilidade Calculada
-- Redução de 5 dias compensáveis por atraso concorrente reduz quantum para R$ 42.500,00 (-29,2%).
+| Dias compensáveis | Quantum Líquido | Variação |
+|---|---|---|
+| 20 d (Base) | R\$ 60.000,00 | Referência |
+| 15 d (5 d concorrentes) | R\$ 42.500,00 | $-29,2\%$ |
 
-## 17. Critérios de Aceitação
-- Conformidade simultânea com limites normativos vigentes, critérios contratuais e ensaios de campo.
-
-## 18. Interfaces
-- Compatibilização obrigatória com `#91` (Contraditório), `#92` (Controle Documental), `#98` (Cálculo) e `#99` (Normas).
-
-## 19. Limitações
-- Não substitui software certificado, ensaios laboratoriais/de campo, assessoria jurídica ou ART/RRT.
-
-## 20. Conclusão
-- `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada às pendências da Seção 21.
-
-## 21. Pendências
-- Confirmar dados reais de campo/sondagem/contrato, texto integral da norma aplicável e emissão de ART/RRT.
-
-## 22. Rastreabilidade
-- Motor: `skills/conselho-tecnico-100/scripts/calc_engine/` | Testes: `tests/test_v21_hardening.py` e `tests/test_calc_engine_v2.py`.
+## 17–22. Critérios de Aceitação, Interfaces, Limitações, Conclusão, Pendências e Rastreabilidade
+- **Conclusão:** `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada a dados reais de campo/contrato, texto integral da norma aplicável e emissão de ART/RRT.
+- **Rastreabilidade:** `skills/conselho-tecnico-100/scripts/calc_engine/` | `tests/test_calc_engine_v2.py` e `tests/test_v21_hardening.py`.

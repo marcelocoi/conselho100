@@ -42,7 +42,7 @@ class TestAllSixtyRoutines(unittest.TestCase):
     def test_geotech_10_routines(self) -> None:
         self.assertAlmostEqual(geotech.rankine_earth_pressure(30)["Ka"], 0.3333, places=3)
         self.assertTrue(geotech.retaining_wall_stability(220, 1.4, 60, 1.33, 2.6, 0.55, 200)["sliding_ok"])
-        self.assertGreater(geotech.shallow_foundation_terzaghi(15, 18, 1.5, 2.0, 30.14, 18.4, 15.1, 3.0, "square")["q_adm_kPa"], 300.0)
+        self.assertAlmostEqual(geotech.shallow_foundation_terzaghi(15, 18, 1.5, 2.0, 30.14, 18.4, 15.1, 3.0, "square")["q_adm_kPa"], 433.99, places=1)
         self.assertGreater(geotech.infinite_slope_fs(10, 30, 18, 2.0, 25.0, 0.0)["FS"], 1.5)
         self.assertGreater(geotech.elastic_settlement_shallow(180, 2.0, 25000, 0.30, 0.88)["settlement_mm"], 10.0)
         self.assertGreater(geotech.consolidation_settlement_1d(4.0, 1.2, 0.35, 60, 45)["settlement_mm"], 100.0)
@@ -56,7 +56,7 @@ class TestAllSixtyRoutines(unittest.TestCase):
     def test_hydraulics_sanitation_10_routines(self) -> None:
         self.assertGreater(hydraulics_sanitation.darcy_weisbach_headloss(0.02, 500, 0.20, 1.5)["hf_m"], 5.0)
         self.assertGreater(hydraulics_sanitation.hazen_williams_headloss(0.025, 800, 0.15, 130)["hf_m"], 10.0)
-        self.assertGreater(hydraulics_sanitation.pump_power_kw(0.04, 35, 0.72)["power_kW"], 18.0)
+        self.assertAlmostEqual(hydraulics_sanitation.pump_power_kw(0.04, 35, 0.72)["power_kW"], 19.068, places=2)
         self.assertEqual(hydraulics_sanitation.water_reservoir_volume(300, 200, 1.5)["volume_m3"], 90.0)
         self.assertEqual(hydraulics_sanitation.stormwater_detention_volume(1.8, 0.6, 30)["volume_m3"], 2160.0)
         self.assertGreater(hydraulics_sanitation.pipe_velocity_continuity(0.12, 0.30)["velocity_m_s"], 1.5)

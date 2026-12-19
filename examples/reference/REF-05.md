@@ -1,64 +1,32 @@
-# REF-05 — Bloco sobre Estacas — Capacidade Estática Preliminar
+# REF-05 — Memória de Cálculo Completa (Preliminar): Bloco sobre Estacas — Capacidade Estática Preliminar de Estaca Hélice
 
-## 1. Identificação
-- **Código:** `REF-05` | **Módulo:** `M08` | **Classificação:** Memória de Referência Sintética (22 seções)
+> **Classificação:** Verificação preliminar completa (cenário 100% sintético). **Não substitui projeto executivo, assessoria jurídica ou ART/RRT.**
 
-## 2. Revisão
-- **Rev. 01** — 2026-12-19 (`v2.1.0-rc.2`, cenário 100% sintético).
+## 1. Identificação e 2. Revisão
+- **Código:** `REF-05` | **Revisão:** `Rev. 02` (2026-12-19) | **Módulo:** `M08` | **Perfis:** `#91`, `#92`, `#98`, `#99`.
 
-## 3. Objetivo
-- Demonstrar verificação preliminar auditável para `Bloco sobre Estacas — Capacidade Estática Preliminar`.
+## 3. Objetivo e 4. Escopo
+- Demonstrar verificação preliminar auditável com equações explícitas e substituições passo a passo para `Bloco sobre Estacas — Capacidade Estática Preliminar de Estaca Hélice`.
 
-## 4. Escopo
-- Verificação preliminar de engenharia; não substitui projeto executivo nem ART/RRT.
+## 5–7. Dados Numéricos, Geometria e Condições de Contorno
+- Estaca hélice contínua $\phi = 0,50\text{ m}$, $L = 14,0\text{ m}$, resistência de ponta $q_p = 1.800\text{ kPa}$, atrito lateral médio $f_s = 45\text{ kPa}$, $FS = 2,0$. (`PREMISSA EXPLÍCITA`, cenário neutro).
 
-## 5. Dados Numéricos
-- Estaca hélice φ=0,50 m, L=14,0 m, qp=1800 kPa, fs=45 kPa, FS=2,0 (`PREMISSA EXPLÍCITA`).
+## 8. Hipóteses e 9. Normas
+- Domínio físico validado no `calc_engine`; **Normas:** **ABNT NBR 6122:2022** (ver `docs/normative-register.csv`).
 
-## 6. Geometria
-- Conforme dados numéricos da Seção 5.
+## 10–14. Equações Explícitas, Unidades e Substituição Numérica Passo a Passo
+$$A_p = \frac{\pi \phi^2}{4} = \frac{\pi \times 0,50^2}{4} = 0,19635\text{ m}^2, \qquad A_l = \pi \phi L = \pi \times 0,50 \times 14,0 = 21,9911\text{ m}^2$$
+$$R_{\text{ult}} = q_p A_p + f_s A_l = 1.800(0,19635) + 45(21,9911) = 353,43 + 989,60 = \mathbf{1.343,03\text{ kN}}, \qquad R_{\text{adm}} = \frac{1.343,03}{2,0} = \mathbf{671,52\text{ kN}}$$
 
-## 7. Condições de Contorno
-- Cenário neutro isolado (`05-contexto-generico.md`).
-
-## 8. Hipóteses
-- Aplicabilidade restrita ao domínio físico e às hipóteses do método analítico adotado.
-
-## 9. Normas
-- **ABNT NBR 6122:2022** (ver `docs/normative-register.csv` para estado `N0`/`N1` e limitações de acesso).
-
-## 10. Equações
-- Equações canônicas documentadas em `skills/conselho-tecnico-100/scripts/calc_engine/`.
-
-## 11. Unidades
-- Sistema Internacional (SI): m, kN, kPa, MPa, m³/s, kW, dias, R$.
-
-## 12. Substituição Numérica
-- Entradas da Seção 5 aplicadas diretamente nas equações canônicas sem arredondamento intermediário.
-
-## 13. Resultados Intermediários e 14. Resultado Final
-- Ap=0,1963 m², Al=21,991 m², R_ult=1343,03 kN, R_adm=671,52 kN/estaca
-
-## 15. Verificação Independente
-- Ponta = 353,43 kN (26,3%) + Lateral = 989,60 kN (73,7%) = 1343,03 kN.
+## 15. Verificação Independente (Método Analítico Direto)
+- Participação lateral = $989,60 / 1343,03 = 73,7\%$ (estaca predominantemente por atrito); ponta = $26,3\%$.
 
 ## 16. Sensibilidade Calculada
-- Redução de fs em -20% reduz R_adm de 671,52 para 572,56 kN (-14,7%).
+| Cenário | $f_s$ (kPa) | $R_{\text{adm}}$ (kN) | Impacto |
+|---|---|---|---|
+| Base | 45,0 | 671,52 | Referência |
+| Atrito $-20\%$ | 36,0 | 572,56 | $-14,7\%$ |
 
-## 17. Critérios de Aceitação
-- Conformidade simultânea com limites normativos vigentes, critérios contratuais e ensaios de campo.
-
-## 18. Interfaces
-- Compatibilização obrigatória com `#91` (Contraditório), `#92` (Controle Documental), `#98` (Cálculo) e `#99` (Normas).
-
-## 19. Limitações
-- Não substitui software certificado, ensaios laboratoriais/de campo, assessoria jurídica ou ART/RRT.
-
-## 20. Conclusão
-- `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada às pendências da Seção 21.
-
-## 21. Pendências
-- Confirmar dados reais de campo/sondagem/contrato, texto integral da norma aplicável e emissão de ART/RRT.
-
-## 22. Rastreabilidade
-- Motor: `skills/conselho-tecnico-100/scripts/calc_engine/` | Testes: `tests/test_v21_hardening.py` e `tests/test_calc_engine_v2.py`.
+## 17–22. Critérios de Aceitação, Interfaces, Limitações, Conclusão, Pendências e Rastreabilidade
+- **Conclusão:** `CÁLCULO VERIFICADO` para o cenário sintético; aprovação executiva condicionada a dados reais de campo/contrato, texto integral da norma aplicável e emissão de ART/RRT.
+- **Rastreabilidade:** `skills/conselho-tecnico-100/scripts/calc_engine/` | `tests/test_calc_engine_v2.py` e `tests/test_v21_hardening.py`.
