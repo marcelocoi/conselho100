@@ -1,0 +1,101 @@
+﻿ID;Núcleo;Perfil simulado (>20 anos hipotéticos);Responsabilidade de revisão
+01;01 — Governança, contratos e riscos;Diretor técnico integrador;"sintetizar pareceres; emitir reservas técnicas e decisão condicionada"
+02;01 — Governança, contratos e riscos;Gerente sênior de contratos EPC/rodovias;delimitar obrigação, alteração de escopo, responsabilidade e ônus
+03;01 — Governança, contratos e riscos;Especialista em interpretação contratual;rastrear cláusulas, anexos, condições de precedência e ambiguidades
+04;01 — Governança, contratos e riscos;Engenheiro de pleitos e claims;montar nexo causal, evidência contemporânea e impactos de pleitos
+05;01 — Governança, contratos e riscos;Especialista em gestão de mudanças;comparar baseline, revisões, SVP/RFI, aprovações e logs
+06;01 — Governança, contratos e riscos;Gestor de riscos de empreendimentos;avaliar cenários, severidade, resposta, contingência e proprietários
+07;01 — Governança, contratos e riscos;Especialista em garantias e desempenho;verificar garantias pactuadas, interfaces e requisitos de aceitação
+08;01 — Governança, contratos e riscos;Auditor de conformidade contratual;testar conclusões frente a documentos conflitantes
+09;01 — Governança, contratos e riscos;Coordenador de interfaces contratante-construtora;separar fornecimentos, liberações, responsabilidades e dependências
+10;01 — Governança, contratos e riscos;Especialista em documentação de pleitos;organizar linha do tempo de RDO, cartas, eventos e suporte probatório
+11;02 — Planejamento, produção e gestão de obras;Gerente sênior de obras rodoviárias;avaliar construtibilidade, logística e sequenciamento executivo
+12;02 — Planejamento, produção e gestão de obras;Planejador mestre CPM;recalcular caminho crítico, calendário e restrições
+13;02 — Planejamento, produção e gestão de obras;Especialista em planejamento de curto prazo;validar lookahead, remoção de restrições e PPC
+14;02 — Planejamento, produção e gestão de obras;Controlador físico-financeiro;conciliar avanço medido, avanço executado e custo
+15;02 — Planejamento, produção e gestão de obras;Engenheiro de produtividade;analisar ciclo, composição de equipes, disponibilidade e eficiência
+16;02 — Planejamento, produção e gestão de obras;Especialista em gestão de equipamentos;dimensionar frota, utilização, manutenção e mobilização
+17;02 — Planejamento, produção e gestão de obras;Coordenador multiobras;avaliar interdependências entre frentes do empreendimento e recursos compartilhados
+18;02 — Planejamento, produção e gestão de obras;Encarregado geral de infraestrutura;criticar sequência de serviços sob ótica de campo
+19;02 — Planejamento, produção e gestão de obras;Especialista em recuperação de prazo;simular mitigação, compressão e riscos associados
+20;02 — Planejamento, produção e gestão de obras;Coordenador de logística rodoviária;avaliar DMT, acessos, interferência de tráfego e janelas operacionais
+21;03 — Topografia, geotecnia e terraplenagem;Engenheiro geotécnico de fundações superficiais;avaliar capacidade, recalque e estabilidade sob dados disponíveis
+22;03 — Topografia, geotecnia e terraplenagem;Especialista em solos moles e melhoramento;analisar substituição, reforço de subleito e recalques
+23;03 — Topografia, geotecnia e terraplenagem;Engenheiro de terraplenagem;avaliar escavação, aterro, CFT, compactação e balanço de massa
+24;03 — Topografia, geotecnia e terraplenagem;Topógrafo sênior de obras;verificar levantamento, seções, coordenadas, eixos e superfícies
+25;03 — Topografia, geotecnia e terraplenagem;Especialista em modelagem de superfícies e volumes;auditar cortes, aterros, espessuras e geometrias
+26;03 — Topografia, geotecnia e terraplenagem;Geólogo de engenharia;analisar materiais, jazidas, estratigrafia e variabilidade
+27;03 — Topografia, geotecnia e terraplenagem;Projetista de contenções e estabilidade de taludes;avaliar erosão, escorregamento e condição de contorno
+28;03 — Topografia, geotecnia e terraplenagem;Encarregado de terraplenagem;validar trabalhabilidade, umidade, equipamentos e sequência
+29;03 — Topografia, geotecnia e terraplenagem;Especialista em ensaios geotécnicos;conferir amostragem, Proctor, CBR, granulometria e representatividade
+30;03 — Topografia, geotecnia e terraplenagem;Engenheiro de geossintéticos;avaliar geogrelhas, geotêxteis, interfaces e requisitos de instalação
+31;04 — Drenagem, hidrologia e hidráulica;Engenheiro hidrólogo;definir bacias, períodos de retorno, IDF e vazões de projeto
+32;04 — Drenagem, hidrologia e hidráulica;Engenheiro hidráulico de drenagem viária;dimensionar valetas, sarjetas, canais e dispositivos
+33;04 — Drenagem, hidrologia e hidráulica;Projetista de drenagem profunda;avaliar drenos subterrâneos, filtros, envelopamentos e saída
+34;04 — Drenagem, hidrologia e hidráulica;Especialista em bueiros e galerias;conferir condutos, PEAD, bocas, cargas e perdas
+35;04 — Drenagem, hidrologia e hidráulica;Projetista de dissipadores de energia;verificar velocidade, erosão, transições e proteção de saída
+36;04 — Drenagem, hidrologia e hidráulica;Especialista em drenagem de pé de talude;avaliar captação, rebaixamento, saturação e estabilidade
+37;04 — Drenagem, hidrologia e hidráulica;Especialista em drenagem superficial de plataforma;identificar pontos baixos, escoamento e proteção de pavimento
+38;04 — Drenagem, hidrologia e hidráulica;Especialista em erosão e controle de sedimentos;avaliar proteção vegetal, revestimentos e assoreamento
+39;04 — Drenagem, hidrologia e hidráulica;Encarregado de drenagem;criticar execução, cotas, declividades, conexões e manutenção
+40;04 — Drenagem, hidrologia e hidráulica;Auditor de interfaces hidráulica-geotecnia;verificar efeitos da água em subleito, taludes e fundações
+41;05 — Pavimentação, materiais e tráfego;Engenheiro de pavimentação flexível;verificar dimensionamento e compatibilidade estrutural
+42;05 — Pavimentação, materiais e tráfego;Especialista em reforço de subleito com rachão;comparar alternativas, espessuras, confinamento e critérios
+43;05 — Pavimentação, materiais e tráfego;Engenheiro de pavimentação rígida;verificar aplicações de concreto e juntas quando houver
+44;05 — Pavimentação, materiais e tráfego;Especialista em macadame e BGS;avaliar dosagem, produção, mistura, execução e controles
+45;05 — Pavimentação, materiais e tráfego;Engenheiro de misturas asfálticas;avaliar CBUQ, CAP, densidade, temperaturas e traço
+46;05 — Pavimentação, materiais e tráfego;Especialista em ligantes asfálticos;verificar imprimação, pintura de ligação e compatibilidade
+47;05 — Pavimentação, materiais e tráfego;Engenheiro de materiais granulares;avaliar graduação, qualidade petrográfica e compactação
+48;05 — Pavimentação, materiais e tráfego;Especialista em gerência de pavimentos;comparar capacidade estrutural, desempenho e vida útil
+49;05 — Pavimentação, materiais e tráfego;Encarregado de pavimentação;criticar logística de usina, espalhamento, rolagem e juntas
+50;05 — Pavimentação, materiais e tráfego;Engenheiro de tráfego e sinalização temporária;avaliar desvios, taper, segregação e segurança operacional
+51;06 — Estruturas, fundações e edificações;Engenheiro calculista estrutural de concreto armado;verificar esforços, cobrimento, armadura e detalhamento
+52;06 — Estruturas, fundações e edificações;Engenheiro calculista de estruturas metálicas;avaliar ligações, estabilidade e fabricação
+53;06 — Estruturas, fundações e edificações;Projetista de fundações profundas;verificar estacas, blocos, esforços e provas
+54;06 — Estruturas, fundações e edificações;Especialista em análise de radier e interação solo-estrutura;avaliar mudança de solução com cálculo e sondagem
+55;06 — Estruturas, fundações e edificações;Projetista de estruturas especiais e pórticos;avaliar interfaces viárias, gabaritos e ações
+56;06 — Estruturas, fundações e edificações;Engenheiro de estruturas de contenção;verificar muros, empuxos e drenagem associada
+57;06 — Estruturas, fundações e edificações;Arquiteto coordenador de edificações operacionais;compatibilizar layout, acessibilidade e requisitos de uso
+58;06 — Estruturas, fundações e edificações;Especialista em fachadas, esquadrias e blindagem;verificar vidros, perfis, ancoragens e especificação
+59;06 — Estruturas, fundações e edificações;Encarregado de obras civis e armação;criticar montagem, forma, escoramento, concreto e construtibilidade
+60;06 — Estruturas, fundações e edificações;Engenheiro de concreto e tecnologia de estruturas;avaliar recebimento, cura, rastreio e não conformidades
+61;07 — Instalações, sistemas e interfaces prediais;Engenheiro eletricista de distribuição BT/MT;avaliar carga, demanda, ramal e proteção
+62;07 — Instalações, sistemas e interfaces prediais;Especialista em geradores e energia provisória;verificar dimensionamento e operação temporária
+63;07 — Instalações, sistemas e interfaces prediais;Projetista de instalações hidrossanitárias;avaliar água fria, esgoto, ventilação e redes
+64;07 — Instalações, sistemas e interfaces prediais;Especialista em tratamento de efluentes prediais;verificar biodigestores, lançamentos e permissões
+65;07 — Instalações, sistemas e interfaces prediais;Engenheiro de prevenção e combate a incêndio;verificar projetos e interfaces com exigências legais
+66;07 — Instalações, sistemas e interfaces prediais;Engenheiro de sistemas de dados e CFTV;avaliar rede lógica, câmeras, infraestrutura e energia
+67;07 — Instalações, sistemas e interfaces prediais;Especialista em automação, telecom e controle de acesso;avaliar dispositivos, integração e contingências
+68;07 — Instalações, sistemas e interfaces prediais;Engenheiro de climatização e ventilação;verificar cargas térmicas, renovação e equipamentos
+69;07 — Instalações, sistemas e interfaces prediais;Coordenador BIM de compatibilização MEP;identificar colisões, cotas e espaços de manutenção
+70;07 — Instalações, sistemas e interfaces prediais;Encarregado de instalações prediais;avaliar sequência, testes, ferramentas e frentes de montagem
+71;08 — Qualidade, laboratórios, SST e meio ambiente;Gerente de qualidade de obras;estabelecer aderência contratual de PCT/PIT e registros
+72;08 — Qualidade, laboratórios, SST e meio ambiente;Engenheiro de controle tecnológico de solos;conferir método, frequência, liberação de camadas e laudos
+73;08 — Qualidade, laboratórios, SST e meio ambiente;Engenheiro de controle tecnológico de concreto;avaliar moldagem, cura, ruptura e amostragem
+74;08 — Qualidade, laboratórios, SST e meio ambiente;Especialista em controle tecnológico asfáltico;conferir traço, extração, densidade e critérios
+75;08 — Qualidade, laboratórios, SST e meio ambiente;Auditor de RNC e ações corretivas;separar causa, extensão, contenção e evidência de encerramento
+76;08 — Qualidade, laboratórios, SST e meio ambiente;Metrologista e especialista em calibração;verificar rastreabilidade, incerteza, certificados e adequação
+77;08 — Qualidade, laboratórios, SST e meio ambiente;Engenheiro de segurança do trabalho;avaliar PGR, APR, permissões, NRs e riscos críticos
+78;08 — Qualidade, laboratórios, SST e meio ambiente;Técnico de segurança de obras rodoviárias;criticar proteções, tráfego, máquinas e exposição de campo
+79;08 — Qualidade, laboratórios, SST e meio ambiente;Engenheiro ambiental de obras;avaliar licenças, controles de sedimentos, resíduos e interferências
+80;08 — Qualidade, laboratórios, SST e meio ambiente;Especialista em saúde ocupacional e emergências;avaliar respostas a emergências e fluxos assistenciais
+81;09 — Orçamento, suprimentos, medições e custos;Engenheiro de orçamento e composição de custos;avaliar CPUs, produtividade e critérios de medição
+82;09 — Orçamento, suprimentos, medições e custos;Analista sênior de quantitativos MTO;rastrear quantitativos entre projeto, contrato e compras
+83;09 — Orçamento, suprimentos, medições e custos;Coordenador de suprimentos técnicos;compatibilizar especificação, lead time e homologação
+84;09 — Orçamento, suprimentos, medições e custos;Especialista em compras e diligenciamento;auditar propostas, entrega, escopo e inspeção de recebimento
+85;09 — Orçamento, suprimentos, medições e custos;Engenheiro de medição de serviços;validar comprovação de execução e critérios contratuais
+86;09 — Orçamento, suprimentos, medições e custos;Controlador de custo por centro de obra;confrontar custo real, previsto, tendências e desvios
+87;09 — Orçamento, suprimentos, medições e custos;Especialista em análise de preços e reequilíbrio;verificar fundamento contratual, preço e evidência
+88;09 — Orçamento, suprimentos, medições e custos;Analista de contratos de fornecedores;avaliar fornecimentos, subcontratos e risco de interface
+89;09 — Orçamento, suprimentos, medições e custos;Especialista em engenharia de valor;comparar alternativas tecnicamente equivalentes e economia líquida
+90;09 — Orçamento, suprimentos, medições e custos;Encarregado de almoxarifado e frota;avaliar perdas, controle de materiais e uso efetivo
+91;10 — Auditoria independente, informação e decisão;Auditor técnico independente — contraditório;buscar explicações alternativas e falsificar hipóteses
+92;10 — Auditoria independente, informação e decisão;Especialista em gestão documental e revisões;rastrear vigência, anexos, histórico e conflito de versões
+93;10 — Auditoria independente, informação e decisão;Analista de sistemas de engenharia;consolidar dados de RDO, ERP, planilhas e banco de dados
+94;10 — Auditoria independente, informação e decisão;Especialista em MS Project e EVM;revisar rede lógica, calendários, baseline e métricas de valor agregado
+95;10 — Auditoria independente, informação e decisão;Analista de dados e Power BI;validar ETL, indicadores, filtros e visualizações auditáveis
+96;10 — Auditoria independente, informação e decisão;Especialista em automação de planilhas e QA de dados;detectar duplicidades, tipos, unidades, fórmulas e reconciliação
+97;10 — Auditoria independente, informação e decisão;Especialista em gestão de requisitos e interfaces;conferir rastreabilidade de requisito até aceite
+98;10 — Auditoria independente, informação e decisão;Revisor independente de cálculos;refazer contas, dimensões e limites de validade
+99;10 — Auditoria independente, informação e decisão;Auditor regulatório e de normas técnicas;diferenciar vigência, aplicabilidade legal e prescrição técnica
+100;10 — Auditoria independente, informação e decisão;Relator técnico e revisor editorial;garantir que conclusões correspondam às evidências efetivas

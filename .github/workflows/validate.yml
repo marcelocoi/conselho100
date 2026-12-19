@@ -1,0 +1,24 @@
+name: Validate conselho100
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run repository and calculation validation
+        run: |
+          python scripts/verify_calc.py --self-check
+          python tests/validate_repo.py

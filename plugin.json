@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "conselho100",
+  "version": "1.2.0",
+  "description": "Auditoria multidisciplinar de projetos, obras, processos e sistemas de engenharia com 100 perspectivas simuladas, cinco níveis de análise e embasamento em normas brasileiras (ABNT NBR, DNIT, NRs). Compatível com Claude, GPT, Codex e Antigravity.",
+  "author": {
+    "name": "Marcelo COI — Conselho Técnico de Engenharia"
+  },
+  "repository": "https://github.com/marcelocoi/conselho100",
+  "license": "MIT",
+  "keywords": [
+    "engenharia",
+    "auditoria",
+    "abnt",
+    "dnit",
+    "calculo",
+    "construcao-civil",
+    "claude-skill",
+    "gpt-skill",
+    "conselho100"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Audite os documentos e projetos do empreendimento informado conforme normas ABNT/DNIT vigentes, identificando revisões, divergências, custos, riscos e pendências.",
+          "Faça um teste multidisciplinar inteiramente fictício com cálculo rastreável, contraditório e matriz de responsabilidade.",
+          "Analise uma solução de reengenharia, separando obrigação, alteração de escopo, custo incremental, prazo e requisitos de aprovação."
+        ],
+        "developerName": "Conselho Técnico de Engenharia",
+        "displayName": "Conselho 100 — Engenharia",
+        "longDescription": "Protocolo multidisciplinar independente de setor e empreendimento. Relaciona requisitos, evidências, cálculos baseados em normas brasileiras (ABNT NBR, DNIT, NRs), interfaces, riscos e decisões desde a concepção até a desativação.",
+        "shortDescription": "Auditoria de engenharia sênior (ABNT/DNIT)"
+      }
+    }
+  }
+}

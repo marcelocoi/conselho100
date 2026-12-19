@@ -1,0 +1,6 @@
+interface:
+  display_name: "Conselho Técnico 100"
+  short_description: "Auditoria multidisciplinar de engenharia"
+  default_prompt: "Acione o Conselho Técnico 100: faça auditoria multidisciplinar com evidências e contraditório simulado para o problema apresentado."
+policy:
+  allow_implicit_invocation: true
