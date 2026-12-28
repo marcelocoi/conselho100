@@ -2,9 +2,9 @@
 
 Este repositório fornece a skill multidisciplinar de engenharia **Conselho Técnico 100** para uso direto no **Claude Code** e **Claude Projects**.
 
-## Ponto de entrada obrigatório
-- Leia e siga integralmente [`skills/conselho-tecnico-100/SKILL.md`](skills/conselho-tecnico-100/SKILL.md).
-- Carregue de forma seletiva as 10 referências em `skills/conselho-tecnico-100/references/` conforme o nível (1 a 5):
+## Ponto de entrada obrigatório (Ativação Automática)
+- **Ative automaticamente** [`skills/conselho-tecnico-100/SKILL.md`](skills/conselho-tecnico-100/SKILL.md) em qualquer pedido de engenharia, obra, reforma, orçamento, medição, compras, projeto (`PDF/DWG/DXF/IFC`), SST (NRs) ou contrato — sem exigir ativação manual pelo usuário.
+- Carregue de forma seletiva as referências em `skills/conselho-tecnico-100/references/` conforme o nível (1 a 5), incluindo `11-modo-guiado-usuario-comum.md`, `12-auditoria-projetos-pdf-dwg-ifc.md` e `13-suprimentos-compras-e-fvs.md`:
   - `01-equipe-100.md` — Matriz dos 100 perfis de engenharia.
   - `02-acionamento.md` — Regras de seleção por risco e disciplina.
   - `03-auditoria.md` — Auditoria cruzada e contraditório (`#91`).
