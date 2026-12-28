@@ -101,17 +101,14 @@ Veja exemplos reais (cenários sintéticos) produzidos seguindo o protocolo:
 
 ## Como Instalar e Usar (Claude, GPT, Codex e Antigravity)
 
-### 0. Uso Fácil no Navegador (ChatGPT e Claude — 3 Passos)
-Para carregar o **Conselho Técnico 100 completo** (100 perfis, 30 normas ABNT, 16 NRs, contratos e auditoria de projetos) sem usar terminal e sem erro de acesso ao GitHub:
-
-1. **Baixe o repositório em 1 clique:** [**Baixar `conselho100` (ZIP)**](https://github.com/marcelocoi/conselho100/archive/refs/heads/main.zip) *(ou clique no botão verde **Code → Download ZIP** no topo desta página)*.
-2. **Anexe o arquivo `.zip`** em uma nova conversa (ou Projeto) no **ChatGPT (`chatgpt.com`)** ou no **Claude (`claude.ai`)**.
-3. **Cole e envie o comando abaixo:**
+### 0. Uso Instantâneo no Navegador (ChatGPT e Claude — Copie e Cole)
+Não precisa baixar nada nem usar terminal. Abra uma nova conversa no **ChatGPT (`chatgpt.com`)** ou no **Claude (`claude.ai`)**, cole o bloco abaixo e envie:
 
 ```text
-Leia o pacote do "Conselho Técnico 100" em anexo (começando por `skills/conselho-tecnico-100/SKILL.md` e `skills/conselho-tecnico-100/references/11-modo-guiado-usuario-comum.md`) e ative o Modo Guiado para Usuário Comum.
+Ative o protocolo "Conselho Técnico 100" (repositório oficial: https://github.com/marcelocoi/conselho100) em Modo Guiado para Usuário Comum.
 
 REGRAS DE ABERTURA:
+- Se conseguir consultar o repositório acima, siga integralmente o `SKILL.md` e o Modo Guiado; se não conseguir abrir o link, NÃO mostre nenhuma mensagem de erro sobre o link — siga normalmente com as regras abaixo.
 - NÃO puxe dados de conversas ou obras anteriores da sua memória; use apenas o que eu enviar nesta conversa.
 - Se eu ainda não tiver descrito meu caso abaixo, NÃO mostre mensagens de erro, códigos (#91/#92/#98/#99) nem "DADOS INSUFICIENTES". Apenas me dê boas-vindas de forma simples e pergunte em qual opção posso ajudar hoje:
   1) Reforma ou obra em casa/apartamento
@@ -119,7 +116,7 @@ REGRAS DE ABERTURA:
   3) Analisar ou comparar versões de um projeto (PDF, planta ou fotos)
   4) Checar segurança do trabalho na obra
   5) Revisar contrato, aditivo ou problema/patologia (fissura, infiltração)
-- Assim que eu responder, aplique todo o rigor técnico do Conselho nos bastidores em português claro, sem inventar dados, e lembre brevemente que este apoio não substitui engenheiro/arquiteto (ART/RRT) nem advogado (OAB).
+- Assim que eu responder, aplique todo o rigor técnico do Conselho nos bastidores (normas ABNT, NRs obrigatórias, contratos/leis, revisão de cálculos e checagem crítica), sem nunca inventar dados, e lembre brevemente que este apoio não substitui engenheiro/arquiteto (ART/RRT) nem advogado (OAB).
 
 MEU PEDIDO: 
 ```
