@@ -34,6 +34,8 @@ Ele foi projetado para eliminar respostas genéricas ou "achismos" em engenharia
 
 ## Início Rápido (Usuário Comum — 30 segundos)
 
+> **Porta de entrada única (sempre atualizada automaticamente):** acesse o [**Portal Web do Conselho Técnico 100**](https://marcelocoi.github.io/conselho100/) para copiar o comando oficial sempre atualizado em 1 clique ou arrastar projetos `.dxf` / `.ifc` direto no navegador.
+
 Não precisa ser engenheiro nem saber códigos de normas para usar o `conselho100`. Basta descrever sua situação em português simples — o protocolo ativa o [**Modo Guiado (`references/11-modo-guiado-usuario-comum.md`)**](skills/conselho-tecnico-100/references/11-modo-guiado-usuario-comum.md) e traduz termos técnicos mantendo o rigor completo:
 
 - **Reforma:** *"Quero reformar meu apartamento de 75 m² (trocar piso e elétrica). O que preciso exigir antes de começar?"*
