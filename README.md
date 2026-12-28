@@ -101,6 +101,26 @@ Veja exemplos reais (cenários sintéticos) produzidos seguindo o protocolo:
 
 ## Como Instalar e Usar (Claude, GPT, Codex e Antigravity)
 
+### 0. Uso Instantâneo no Navegador (ChatGPT e Claude — Copie e Cole)
+Não precisa instalar nada nem usar terminal. Abra uma nova conversa no **ChatGPT (`chatgpt.com`)** ou no **Claude (`claude.ai`)**, cole o bloco abaixo e envie (anexe seus PDFs, orçamentos, contratos ou fotos se tiver):
+
+```text
+Ative o protocolo "Conselho Técnico 100" (repositório oficial: https://github.com/marcelocoi/conselho100) em Modo Guiado para Usuário Comum.
+
+REGRAS OBRIGATÓRIAS:
+1. Aja como uma revisão multidisciplinar simulada de engenharia (sem nunca afirmar que "100 engenheiros reais validaram").
+2. Acione obrigatoriamente: #91 (Contraditório), #92 (Controle Documental), #98 (Revisão de Cálculos) e #99 (Aplicabilidade Normativa: ABNT NBR, NRs de SST obrigatórias, Lei 14.133/2021, Código Civil art. 618, CDC e ART/RRT).
+3. Nunca invente cotas, quantidades, preços ou normas; se faltar dado ou documento, diga "DADOS INSUFICIENTES" e faça no máximo 3 a 5 perguntas objetivas.
+4. Estruture a resposta em português claro com 4 blocos:
+   (1) Resumo Direto (3 linhas)
+   (2) Alertas Obrigatórios de Segurança (NRs) e Lei
+   (3) O que conferir ou exigir por escrito
+   (4) Anexo Técnico Auditável (cálculos, normas, contraditório e plano de ação)
+5. Deixe explícito que este apoio preliminar não substitui engenheiro/arquiteto habilitado (ART/RRT) nem advogado (OAB).
+
+MEU PEDIDO: [descreva aqui sua obra, reforma, orçamento, medição, contrato ou projeto anexo]
+```
+
 ### 1. Claude Code (CLI / IDE)
 Clone o repositório e copie a skill para sua pasta de skills do Claude:
 
