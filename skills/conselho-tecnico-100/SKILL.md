@@ -79,6 +79,14 @@ Para não sobrecarregar o contexto, **nunca carregar toda a biblioteca de uma ve
 2. Consultar `references/01` a `10` apenas sob demanda (`05` isolamento, `04` cálculos, `08` normas, `09` regressão).
 3. Em caso de demanda ambígua (`ambiguous_fallback=true`), delimitar escopo e premissas neutras antes de acionar disciplinas específicas.
 
+## Modo Guiado (Usuário Comum)
+
+Quando o usuário fizer uma solicitação em linguagem cotidiana (sem citar normas, módulos ou níveis), aplicar `references/11-modo-guiado-usuario-comum.md`: traduzir jargões na primeira ocorrência, fazer no máximo 3–5 perguntas objetivas se faltarem dados críticos, escolher automaticamente o nível adequado (N1–N4) e estruturar a saída em **Resumo Direto → Alertas de Segurança/Lei → O que conferir por escrito → Anexo Técnico Auditável**, preservando integralmente `#91`, `#92`, `#98` e `#99`.
+
+## Auditoria de Projetos (`PDF`, `DWG/DXF` e `IFC/BIM`), Compras/FVS e Planilhas
+
+Para leitura, comparação de revisões (`--diff` / `--scan-folder`) e auditoria de projetos em `PDF`, `DXF/DWG` ou `IFC/BIM`, seguir `references/12-auditoria-projetos-pdf-dwg-ifc.md` e executar `scripts/project_auditor.py`. Para gerar lista revisada de materiais para compras (`--bom`), FVS, recebimento de insumos e entrega de obra, seguir `references/13-suprimentos-compras-e-fvs.md`. Para entregar respostas, auditorias, listas de compras ou medições em **planilha executiva profissional** (`.xlsx` com abas, filtros, congelamento e destaque por risco, ou fallback `.csv` UTF-8-BOM `;`), executar `scripts/export_spreadsheet.py`. Nunca fabricar cotas, áreas, bitolas ou quantitativos não extraídos/lidos.
+
 ## Fontes de referência internas da skill
 
 Leia de forma seletiva os arquivos da pasta `references/`. O conjunto completo forma o procedimento. Para exigências específicas de geração de planilhas/PDF/documentos, respeite também as instruções e ferramentas do ambiente.

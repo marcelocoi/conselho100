@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-2.0.0-0ea5e9?style=for-the-badge" alt="Versão 2.0.0" />
+  <img src="https://img.shields.io/badge/vers%C3%A3o-2.1.0--rc.2-0ea5e9?style=for-the-badge" alt="Versão 2.1.0-rc.2" />
   <img src="https://img.shields.io/badge/Claude-Code%20%26%20Projects-d97706?style=for-the-badge" alt="Claude Code & Projects" />
   <img src="https://img.shields.io/badge/GPT-ChatGPT%20%26%20Codex-10b981?style=for-the-badge" alt="ChatGPT & Codex" />
   <img src="https://img.shields.io/badge/Normas-ABNT%20%7C%20DNIT%20%7C%20NRs-1e293b?style=for-the-badge" alt="Normas ABNT DNIT NRs" />
@@ -29,6 +29,18 @@ Ele foi projetado para eliminar respostas genéricas ou "achismos" em engenharia
 - **Classificação explícita de cada achado** (`FATO DOCUMENTADO`, `CÁLCULO VERIFICADO`, `PREMISSA EXPLÍCITA`, `INFERÊNCIA CONDICIONAL`, `RECOMENDAÇÃO`, `PENDÊNCIA DE VALIDAÇÃO`).
 
 > **Limite profissional:** Esta skill é uma ferramenta de apoio metodológico e auditoria preliminar. Ela **não substitui** responsável técnico habilitado, emissão de **ART/RRT**, ensaios de campo/laboratório ou aprovação formal de projeto.
+
+---
+
+## Início Rápido (Usuário Comum — 30 segundos)
+
+Não precisa ser engenheiro nem saber códigos de normas para usar o `conselho100`. Basta descrever sua situação em português simples — o protocolo ativa o [**Modo Guiado (`references/11-modo-guiado-usuario-comum.md`)**](skills/conselho-tecnico-100/references/11-modo-guiado-usuario-comum.md) e traduz termos técnicos mantendo o rigor completo:
+
+- **Reforma:** *"Quero reformar meu apartamento de 75 m² (trocar piso e elétrica). O que preciso exigir antes de começar?"*
+- **Orçamento / Medição:** *"Recebi este orçamento de obra [colar valores]. Há duplicidades, itens faltando ou risco de aditivo?"*
+- **Segurança:** *"Minha obra terá trabalho em telhado e andaime. Quais exigências obrigatórias de NR preciso cobrar?"*
+- **Contrato:** *"Vou assinar este contrato de empreitada [colar cláusulas]. Quais riscos de prazo, medição e garantia existem?"*
+- **Problema na obra:** *"Apareceu uma fissura diagonal na parede e infiltração na laje. Como fazer a triagem segura?"*
 
 ---
 

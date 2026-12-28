@@ -1,4 +1,4 @@
-# Registro Normativo — `conselho100` (v1.2.1)
+# Registro Normativo — `conselho100` (v2.1.0-rc.2)
 
 O registro tabular completo está em [`docs/normative-register.csv`](normative-register.csv) (codificação UTF-8, delimitador `;`).
 

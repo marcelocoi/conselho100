@@ -42,7 +42,7 @@ ROUTE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], dict[str, Any]]] = [
     ),
     (
         (),
-        ("viga", "pilar", "laje", "concreto", "puncao", "protens", "estrutur", "vento", "estabilidade global", "alvenaria", "armadura"),
+        ("viga", "pilar", "laje", "concreto", "puncao", "protens", "estrutur", "vento", "estabilidade global", "alvenaria", "armadura", "nbr 16868", "nbr 12655", "nbr 14931", "nbr 7212", "controle tecnologico", "concreto usinado"),
         {
             "modules": ["M13", "M08", "M25", "M26"],
             "typology_file": "typologies/01-edificacoes-institucionais.md",
@@ -60,7 +60,7 @@ ROUTE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], dict[str, Any]]] = [
     ),
     (
         (),
-        ("edific", "andar", "pavimento", "predio", "torre", "residenc", "condominio", "hospital", "escola", "universidade", "acessibilidade", "fachada", "impermeabiliz", "esquadria", "pintura", "acustica", "elevador"),
+        ("edific", "andar", "pavimento", "predio", "torre", "residenc", "condominio", "hospital", "escola", "universidade", "acessibilidade", "fachada", "impermeabiliz", "esquadria", "pintura", "acustica", "elevador", "revestimento", "ceramica", "desempenho termico", "nbr 15575", "nbr 15220", "nbr 9574", "nbr 13753", "nbr 13755", "nbr 16636"),
         {
             "modules": ["M15", "M16", "M13", "M08"],
             "typology_file": "typologies/01-edificacoes-institucionais.md",
@@ -96,7 +96,7 @@ ROUTE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], dict[str, Any]]] = [
     ),
     (
         ("hazop",),
-        ("industrial", "planta", "tubulac", "nr-13", "caldeira", "vaso de pressao", "comissionamento", "retrofit", "patologia", "recuperacao"),
+        ("industrial", "planta", "tubulac", "nr-13", "caldeira", "vaso de pressao", "comissionamento", "retrofit", "patologia", "recuperacao", "reforma", "nbr 16280", "inspecao predial", "nbr 16747"),
         {
             "modules": ["M21", "M28", "M29", "M26"],
             "typology_file": "typologies/02-industrial-energia.md",
@@ -104,8 +104,8 @@ ROUTE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], dict[str, Any]]] = [
         },
     ),
     (
-        ("bdi", "evm", "cpi", "spi", "cpm", "fidic", "nec"),
-        ("pleito", "atraso", "reajuste", "reequilibrio", "contrato", "aditivo", "prolongamento", "measured mile", "sinapi", "sicro", "orcamento", "medicao", "glosa", "cronograma", "lei 14.133"),
+        ("bdi", "evm", "cpi", "spi", "cpm", "fidic", "nec", "incc", "ipca", "cdc", "tcu", "cub", "rfq", "fvs"),
+        ("pleito", "atraso", "reajuste", "reequilibrio", "contrato", "aditivo", "prolongamento", "measured mile", "sinapi", "sicro", "orcamento", "medicao", "boletim de medicao", "glosa", "retencao", "cronograma", "lei 14.133", "codigo civil", "empreitada", "art 618", "vicio oculto", "juridico", "pericia", "jogo de planilha", "sobrepreco", "nbr 12721", "lista de materiais", "bill of materials", "compras", "suprimentos", "cotacao", "insumos", "lead time", "recebimento de material", "manual do proprietario", "nbr 14037"),
         {
             "modules": ["M02", "M03", "M04", "M05"],
             "typology_file": None,
@@ -113,8 +113,8 @@ ROUTE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], dict[str, Any]]] = [
         },
     ),
     (
-        ("sst", "bim", "ifc", "rnc"),
-        ("nr-18", "nr-35", "nr-10", "nr-12", "seguranca do trabalho", "meio ambiente", "licenciamento", "topografia", "qualidade", "ensaio"),
+        ("sst", "bim", "ifc", "rnc", "pgr", "gro", "epi", "pcmso", "aso", "dwg", "dxf", "bcf"),
+        ("nr-01", "nr-06", "nr-07", "nr-09", "nr-10", "nr-11", "nr-12", "nr-15", "nr-16", "nr-18", "nr-23", "nr-24", "nr-26", "nr-33", "nr-35", "seguranca do trabalho", "espaco confinado", "trabalho em altura", "andaime", "linha de vida", "insalubridade", "periculosidade", "meio ambiente", "licenciamento", "topografia", "qualidade", "ensaio", "prancha", "planta baixa", "carimbo", "clash", "compatibilizacao", "leitura de projeto", "pdf de projeto", "comparar versoes", "diferenca de revisao", "nuvem de revisao", "as-built"),
         {
             "modules": ["M07", "M25", "M26", "M27", "M30"],
             "typology_file": None,
