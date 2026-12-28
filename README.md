@@ -163,6 +163,9 @@ python scripts/verify_calc.py --self-check
 
 # Validar manifestos JSON, 100 IDs únicos no CSV (UTF-8-BOM, ';'), frontmatter e cálculos
 python tests/validate_repo.py
+
+# Abrir o Dashboard Interativo Offline no navegador (modo demonstração)
+python skills/conselho-tecnico-100/scripts/export_dashboard.py --demo --open
 ```
 
 ---
