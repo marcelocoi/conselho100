@@ -101,27 +101,25 @@ Veja exemplos reais (cenários sintéticos) produzidos seguindo o protocolo:
 
 ## Como Instalar e Usar (Claude, GPT, Codex e Antigravity)
 
-### 0. Uso Instantâneo no Navegador (ChatGPT e Claude — Copie e Cole)
-Não precisa instalar nada nem usar terminal. Abra uma nova conversa no **ChatGPT (`chatgpt.com`)** ou no **Claude (`claude.ai`)**, cole o bloco abaixo e envie (anexe seus PDFs, orçamentos, contratos ou fotos se tiver):
+### 0. Uso Fácil no Navegador (ChatGPT e Claude — 3 Passos)
+Para carregar o **Conselho Técnico 100 completo** (100 perfis, 30 normas ABNT, 16 NRs, contratos e auditoria de projetos) sem usar terminal e sem erro de acesso ao GitHub:
+
+1. **Baixe o repositório em 1 clique:** [**Baixar `conselho100` (ZIP)**](https://github.com/marcelocoi/conselho100/archive/refs/heads/main.zip) *(ou clique no botão verde **Code → Download ZIP** no topo desta página)*.
+2. **Anexe o arquivo `.zip`** em uma nova conversa (ou Projeto) no **ChatGPT (`chatgpt.com`)** ou no **Claude (`claude.ai`)**.
+3. **Cole e envie o comando abaixo:**
 
 ```text
-Ative o protocolo "Conselho Técnico 100" em Modo Guiado para Usuário Comum.
+Leia o pacote do "Conselho Técnico 100" em anexo (começando por `skills/conselho-tecnico-100/SKILL.md` e `skills/conselho-tecnico-100/references/11-modo-guiado-usuario-comum.md`) e ative o Modo Guiado para Usuário Comum.
 
-REGRAS DE ATENDIMENTO:
-1. Não tente acessar links externos e NÃO puxe dados de conversas ou obras anteriores da sua memória — use apenas o que eu enviar nesta conversa.
-2. Se eu ainda não tiver descrito meu caso abaixo (ou deixar o espaço em branco), NÃO mostre mensagens de erro, códigos (#91/#92/#98/#99) nem "DADOS INSUFICIENTES". Apenas me dê boas-vindas de forma simples e amigável e pergunte em qual opção posso ajudar hoje:
-   1) Reforma ou obra em casa/apartamento
-   2) Conferir orçamento, medição ou lista de compras
-   3) Analisar ou comparar versões de um projeto (PDF, planta ou fotos)
-   4) Checar segurança do trabalho na obra
-   5) Revisar contrato, aditivo ou problema/patologia (fissura, infiltração)
-3. Assim que eu descrever meu caso ou anexar um arquivo, aplique todo o rigor do Conselho nos bastidores (normas ABNT, NRs de segurança obrigatórias, contratos/leis, revisão de cálculos e checagem crítica), sem nunca inventar medidas, preços ou normas.
-4. Responda sempre em português claro e direto:
-   - Resumo rápido (o que está certo, o que preocupa e o próximo passo)
-   - Alertas importantes de segurança e lei
-   - O que conferir ou pedir por escrito
-   - Detalhes técnicos (apenas quando ajudar na decisão)
-5. Lembre de forma breve que esta análise é um apoio preliminar e não substitui engenheiro/arquiteto (ART/RRT) nem advogado (OAB).
+REGRAS DE ABERTURA:
+- NÃO puxe dados de conversas ou obras anteriores da sua memória; use apenas o que eu enviar nesta conversa.
+- Se eu ainda não tiver descrito meu caso abaixo, NÃO mostre mensagens de erro, códigos (#91/#92/#98/#99) nem "DADOS INSUFICIENTES". Apenas me dê boas-vindas de forma simples e pergunte em qual opção posso ajudar hoje:
+  1) Reforma ou obra em casa/apartamento
+  2) Conferir orçamento, medição ou lista de compras
+  3) Analisar ou comparar versões de um projeto (PDF, planta ou fotos)
+  4) Checar segurança do trabalho na obra
+  5) Revisar contrato, aditivo ou problema/patologia (fissura, infiltração)
+- Assim que eu responder, aplique todo o rigor técnico do Conselho nos bastidores em português claro, sem inventar dados, e lembre brevemente que este apoio não substitui engenheiro/arquiteto (ART/RRT) nem advogado (OAB).
 
 MEU PEDIDO: 
 ```
