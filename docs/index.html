@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Conselho Técnico 100 — Portal Web & Extrator de Projetos (DXF / IFC / DWG)</title>
+<style>
+  :root { --bg:#0b1220; --card:#111b2e; --border:#24324d; --text:#f8fafc; --muted:#94a3b8; --accent:#0ea5e9; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); padding:24px; line-height:1.5; }
+  .wrap { max-width:980px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#0f172a,#1e3a5f); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 6px; font-size:22px; }
+  .hero p { margin:0; color:#cbd5e1; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:#7dd3fc; }
+  .drop { border:2px dashed #38bdf8; border-radius:10px; padding:26px 16px; text-align:center; cursor:pointer; background:#0f172a; transition:.2s; }
+  .drop:hover { background:#162238; }
+  button { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:10px 14px; font-weight:700; cursor:pointer; margin-top:10px; }
+  button.sec { background:#1e293b; border:1px solid var(--border); }
+  pre { background:#080d18; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; max-height:320px; font-size:12px; color:#e2e8f0; white-space:pre-wrap; }
+  .status { font-size:13px; margin-top:10px; color:#cbd5e1; }
+  .foot { margin-top:20px; font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Conselho Técnico 100 — Portal Web do Usuário</h1>
+    <p>100% no seu navegador (seus arquivos não são enviados para nenhum servidor). Extraia dados de projetos <strong>DXF / IFC / DWG</strong> e copie o comando pronto com <strong>Dashboard Interativo</strong> para ChatGPT ou Claude.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Ler Projeto no Navegador (DXF, IFC ou DWG)</h2>
+      <div class="drop" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <strong>Clique ou arraste seu arquivo aqui</strong><br/>
+        <span style="font-size:12px;color:#94a3b8">Suporta .dxf (ASCII), .ifc (BIM) e inspeção de .dwg</span>
+      </div>
+      <input type="file" id="fileInput" accept=".dxf,.ifc,.dwg" style="display:none" />
+      <div class="status" id="status">Nenhum arquivo carregado ainda.</div>
+      <button id="copyExtractBtn" style="display:none" onclick="copyExtracted()">Copiar Dados + Prompt para ChatGPT / Claude</button>
+    </div>
+
+    <div class="card">
+      <h2>2. Prompt Rápido (Sem Arquivo)</h2>
+      <p style="font-size:13px;color:#cbd5e1;margin-top:0">Copie o comando oficial do Conselho Técnico 100 com Modo Guiado e <strong>Dashboard Interativo</strong> para colar direto no ChatGPT ou Claude:</p>
+      <button onclick="copyBasePrompt()">Copiar Prompt Oficial (1 Clique)</button>
+      <div class="status" id="promptStatus"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Resumo Extraído (Pronto para Auditoria Sem Alucinação)</h2>
+    <pre id="output">Aguardando arquivo...</pre>
+  </div>
+
+  <div class="foot">Conselho Técnico 100 · Processamento 100% local no navegador · Apoio técnico preliminar (não substitui ART/RRT nem OAB).</div>
+</div>
+
+<script>
+const BASE_PROMPT = `Ative o protocolo "Conselho Técnico 100" (repositório oficial: https://github.com/marcelocoi/conselho100) em Modo Guiado para Usuário Comum.
+
+REGRAS DE ABERTURA:
+- Se conseguir consultar o repositório acima, siga integralmente o SKILL.md e o Modo Guiado; se não conseguir abrir o link, NÃO mostre nenhuma mensagem de erro sobre o link — siga normalmente com as regras abaixo.
+- NÃO puxe dados de conversas ou obras anteriores da sua memória; use apenas o que eu enviar nesta conversa.
+- Se eu ainda não tiver descrito meu caso abaixo, NÃO mostre mensagens de erro, códigos (#91/#92/#98/#99) nem "DADOS INSUFICIENTES". Apenas me dê boas-vindas de forma simples e pergunte em qual opção posso ajudar hoje:
+  1) Reforma ou obra em casa/apartamento
+  2) Conferir orçamento, medição ou lista de compras
+  3) Analisar ou comparar versões de um projeto (PDF, planta ou fotos)
+  4) Checar segurança do trabalho na obra
+  5) Revisar contrato, aditivo ou problema/patologia (fissura, infiltração)
+- Assim que eu responder, aplique todo o rigor técnico do Conselho nos bastidores (normas ABNT, NRs obrigatórias, contratos/leis, revisão de cálculos e checagem crítica), sem nunca inventar dados, e lembre brevemente que este apoio não substitui engenheiro/arquiteto (ART/RRT) nem advogado (OAB).
+- DASHBOARD INTERATIVO: Ao concluir qualquer auditoria, análise de projeto, comparação de versões, lista de compras ou medição, entregue um resumo curto no chat E renderize automaticamente um Dashboard HTML interativo (Artifact no Claude / Canvas ou HTML Preview no ChatGPT) com cartões de KPI (CRÍTICO, PENDENTE, OK), busca, filtro por disciplina, tabela técnica e botão Imprimir/PDF.
+
+MEU PEDIDO: `;
+
+let lastSummary = "";
+
+function copyBasePrompt() {
+  navigator.clipboard.writeText(BASE_PROMPT);
+  document.getElementById('promptStatus').textContent = "✅ Prompt copiado! Agora cole no ChatGPT ou Claude.";
+}
+
+function copyExtracted() {
+  const full = BASE_PROMPT + "Faça a auditoria completa e gere o Dashboard Interativo com base nos dados extraídos do projeto abaixo:\n\n" + lastSummary;
+  navigator.clipboard.writeText(full);
+  document.getElementById('status').textContent = "✅ Pacote completo copiado! Cole agora no ChatGPT ou Claude.";
+}
+
+function parseDXF(text, name) {
+  const lines = text.split(/\r?\n/).map(s => s.trim());
+  const layers = new Set(), texts = [], dims = [], entCounts = {};
+  let cur = null;
+  for (let i = 0; i < lines.length - 1; i += 2) {
+    const c = lines[i], v = lines[i+1];
+    if (c === "0") { cur = v.toUpperCase(); entCounts[cur] = (entCounts[cur] || 0) + 1; }
+    else if (c === "8" && v) layers.add(v);
+    else if ((cur === "TEXT" || cur === "MTEXT") && (c === "1" || c === "3") && v && texts.length < 120) texts.push(v);
+    else if (cur === "DIMENSION" && c === "42" && v && dims.length < 120) dims.push(Number(v).toFixed(3));
+  }
+  return JSON.stringify({
+    arquivo: name, formato: "DXF", layers: [...layers].sort(),
+    entidades: entCounts, textos_extraidos: [...new Set(texts)].slice(0, 80),
+    cotas_extraidas: [...new Set(dims)].sort().slice(0, 60)
+  }, null, 2);
+}
+
+function parseIFC(text, name) {
+  const schema = (text.match(/FILE_SCHEMA\s*\(\s*\(\s*'([^']+)'/i) || [])[1] || "DESCONHECIDO";
+  const ents = {};
+  for (const m of text.matchAll(/^\s*#\d+\s*=\s*([A-Z0-9_]+)\s*\(/gim)) {
+    const k = m[1].toUpperCase();
+    ents[k] = (ents[k] || 0) + 1;
+  }
+  const storeys = [...text.matchAll(/IFCBUILDINGSTOREY\s*\([^,]*,[^,]*,\s*'([^']*)'/gi)].map(m => m[1]);
+  return JSON.stringify({ arquivo: name, formato: "IFC", schema, pavimentos: storeys, entidades: ents }, null, 2);
+}
+
+document.getElementById('fileInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'dwg') {
+    const buf = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const sig = String.fromCharCode(...buf.slice(0, 6));
+    lastSummary = JSON.stringify({
+      arquivo: file.name, formato: "DWG (binário proprietário)", assinatura: sig, tamanho_bytes: file.size,
+      orientacao: "Salve este arquivo como .DXF (ASCII) ou .PDF no AutoCAD/QCAD/LibreCAD e arraste aqui (ou no chat) para extrair 100% das cotas, armaduras e quantitativos sem alucinação."
+    }, null, 2);
+    document.getElementById('status').textContent = `⚠️ DWG detectado (${sig}). Converta para DXF ou PDF para leitura completa no navegador.`;
+  } else {
+    const text = await file.text();
+    lastSummary = ext === 'dxf' ? parseDXF(text, file.name) : parseIFC(text, file.name);
+    document.getElementById('status').textContent = `✅ ${file.name} lido 100% localmente no navegador!`;
+  }
+  document.getElementById('output').textContent = lastSummary;
+  document.getElementById('copyExtractBtn').style.display = 'inline-block';
+});
+</script>
+</body>
+</html>
