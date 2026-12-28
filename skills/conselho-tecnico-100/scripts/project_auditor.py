@@ -314,8 +314,45 @@ def diff_project_files(old_path: str | Path, new_path: str | Path) -> dict[str, 
         "signal_diffs": signal_diffs,
         "structural_diff": structural_diff,
         "critical_alerts": critical_alerts,
+        "cascade_impacts": _compute_cascade_impacts(signal_diffs, structural_diff),
         "impact_level": "CRÍTICO" if critical_alerts else "BAIXO_OU_SEM_DIFERENCA_TEXTUAL",
     }
+
+
+CASCADE_IMPACT_GRAPH: dict[str, dict[str, Any]] = {
+    "foundation_types": {
+        "affected_modules": ["M08", "M13", "M05", "M04", "M02", "M26"],
+        "affected_disciplines": ["Geotecnia", "Estrutura", "Orçamento/Compras", "Cronograma", "Contratos/ART", "SST (NR-18)"],
+        "mandatory_checks": ["Validar SPT/laudo geotécnico", "Recalcular blocos/pilares", "Revisar lista de compras e aditivo/ART"],
+    },
+    "diameters": {
+        "affected_modules": ["M13", "M17", "M05", "M25"],
+        "affected_disciplines": ["Estrutura/MEP", "Orçamento/Compras", "Qualidade/FVS"],
+        "mandatory_checks": ["Conferir capacidade estrutural ou vazão hidráulica", "Atualizar lista de compras (aço/tubos)"],
+    },
+    "cotas_niveis": {
+        "affected_modules": ["M15", "M13", "M08", "M10", "M25"],
+        "affected_disciplines": ["Arquitetura", "Estrutura", "Fundações", "Terraplenagem", "Topografia"],
+        "mandatory_checks": ["Compatibilizar nível zero × cota de arrasamento × acessibilidade (NBR 9050)"],
+    },
+    "fck": {
+        "affected_modules": ["M13", "M25", "M05"],
+        "affected_disciplines": ["Estrutura (NBR 6118)", "Controle Tecnológico (NBR 12655/7212)", "Orçamento/Compras"],
+        "mandatory_checks": ["Atualizar pedido de concreto usinado e plano de moldagem de CPs"],
+    },
+}
+
+
+def _compute_cascade_impacts(signal_diffs: dict[str, Any], structural_diff: dict[str, Any]) -> list[dict[str, Any]]:
+    impacts: list[dict[str, Any]] = []
+    triggered = set(signal_diffs.keys())
+    ifc_changes = structural_diff.get("ifc_entity_changes", {})
+    if "IFCPILE" in ifc_changes or "IFCFOOTING" in ifc_changes:
+        triggered.add("foundation_types")
+    for key in sorted(triggered):
+        if key in CASCADE_IMPACT_GRAPH:
+            impacts.append({"trigger": key, **CASCADE_IMPACT_GRAPH[key]})
+    return impacts
 
 
 REV_PATTERN = re.compile(r"^(?P<base>.+?)[_\-\s]*(?:rev|r|v)(?P<rev>\d+)$", re.IGNORECASE)
